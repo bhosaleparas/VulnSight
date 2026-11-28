@@ -57,8 +57,16 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
 
-    "sourceMap": true
+    "sourceMap": true,
+    "resolveJsonModule": true,
+    "types": [
+      "node"
+    ]
   },
-  "include": ["src"],
+  "include": [
+    "src",
+    "generated/prisma/**/*.ts",
+    "generated/prisma8/**/*.d.ts"
+],
   "exclude": ["node_modules", "dist"]
 }
