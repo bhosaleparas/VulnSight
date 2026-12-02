@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'31b603c30264c7d97f55e74923191676dd1e91b785f1dbeec47013f97e18b2b4'>;
+  StorageHashBase<'40f6c0ae6fb367b98d56492c8ffaa2ba7da302c9cbe386277f3003d394c4b9f2'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -304,6 +304,7 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 
 export namespace Models {
   export type public_Projects = {
+    description: FieldOutputTypes['public']['Projects']['description'];
     id: FieldOutputTypes['public']['Projects']['id'];
     name: FieldOutputTypes['public']['Projects']['name'];
     source_type: FieldOutputTypes['public']['Projects']['source_type'];
@@ -349,6 +350,12 @@ type ContractBase = Omit<
           readonly table: {
             readonly Projects: {
               columns: {
+                readonly description: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly id: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
@@ -467,6 +474,10 @@ type ContractBase = Omit<
         readonly models: {
           readonly Projects: {
             readonly fields: {
+              readonly description: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
@@ -499,6 +510,7 @@ type ContractBase = Omit<
               readonly table: 'Projects';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly description: { readonly column: 'description' };
                 readonly id: { readonly column: 'id' };
                 readonly name: { readonly column: 'name' };
                 readonly source_type: { readonly column: 'source_type' };
