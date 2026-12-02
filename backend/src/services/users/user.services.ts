@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import RegisterUserInput from "../../interfaces/users/register.js";
 import Login from "../../interfaces/users/login.js";
 import jwt, { SignOptions } from "jsonwebtoken";
+import Project from "../../interfaces/users/project.js"
 
 
 
@@ -32,14 +33,14 @@ export const RegisterUser = async (userData: RegisterUserInput) => {
 export const loginUser = async (userData: Login) => {
 
     //find user with email
-    const user =await db.orm.public.User.whereUnique({ email: userData.email }).first();
+    const user = await db.orm.public.User.whereUnique({ email: userData.email }).first();
 
-    if(!user){
+    if (!user) {
         throw new Error("Invalid email or password");
     }
 
     //check pasword
-      const isPasswordValid = await bcrypt.compare(
+    const isPasswordValid = await bcrypt.compare(
         userData.password,
         user.password
     );

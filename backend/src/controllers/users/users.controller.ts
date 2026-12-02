@@ -84,8 +84,9 @@ export const login = async (req: Request, res: Response) => {
         }
 
         const result = await loginUser({
-                email: email.trim().toLowerCase(),
-                password: password });
+            email: email.trim().toLowerCase(),
+            password: password
+        });
 
         return res.status(200).json({
             success: true,
@@ -111,3 +112,4 @@ export const login = async (req: Request, res: Response) => {
         });
     }
 }
+

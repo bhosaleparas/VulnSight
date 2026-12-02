@@ -15,6 +15,6 @@ model Projects {
   user_id     Int
   name        String   @unique
   source_type String
-
+  description String?
   user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }
