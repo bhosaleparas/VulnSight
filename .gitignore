@@ -17,6 +17,8 @@ sketch
 
 dist/
 build/
+credentials/
+backend/src/credentials/
 
 ### Node ###
 # Logs

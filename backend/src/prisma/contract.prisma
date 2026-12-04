@@ -17,4 +17,84 @@ model Projects {
   source_type String
   description String?
   user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  dependencyFiles DependencyFiles[]
+}
+
+
+
+model DependencyFiles {
+  id           Int      @id @default(autoincrement())
+  project_id    Int
+  file_name     String
+  ecosystem     String   
+  storage_path  String   @unique
+  file_size     Int
+  createdAt     DateTime @default(now())
+
+  project       Projects @relation(
+    fields: [project_id],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  scans         Scans[]
+}
+
+
+model Scans {
+  id                 Int      @id @default(autoincrement())
+  dependency_file_id  Int
+  status             String   @default("pending")
+  total_dependencies Int      @default(0)
+  vulnerable_count   Int      @default(0)
+  createdAt          DateTime @default(now())
+  completedAt        DateTime?
+
+  dependencyFile     DependencyFiles @relation(
+    fields: [dependency_file_id],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  dependencies       Dependencies[]
+}
+
+
+model Dependencies {
+  id               Int      @id @default(autoincrement())
+  scan_id           Int
+  package_name      String
+  package_version   String
+  ecosystem         String   @default("npm")
+  dependency_type   String?
+  is_exact_version  Boolean  @default(true)
+
+  scan              Scans @relation(
+    fields: [scan_id],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  vulnerabilities    Vulnerabilities[]
+}
+
+
+model Vulnerabilities {
+  id                Int      @id @default(autoincrement())
+  dependency_id     Int
+  osv_id            String
+  summary            String?
+  severity           String?
+  affected_range    String?
+  fixed_version     String?
+  reference_url     String?
+  createdAt         DateTime @default(now())
+
+  dependency        Dependencies @relation(
+    fields: [dependency_id],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  @@unique([dependency_id, osv_id])
 }
