@@ -1,0 +1,95 @@
+[
+  {
+    "id": "setDefault.ScanDependency.isDirect",
+    "label": "Set default on \"ScanDependency\".\"isDirect\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "isDirect",
+        "table": "ScanDependency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"isDirect\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ScanDependency",
+          "isDirect"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"isDirect\" on \"ScanDependency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "set default on \"isDirect\"",
+        "sql": "ALTER TABLE \"public\".\"ScanDependency\" ALTER COLUMN \"isDirect\" SET DEFAULT false"
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "alterType.Vulnerability.rawData",
+    "label": "Alter type of \"Vulnerability\".\"rawData\" to jsonb",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "rawData",
+        "table": "Vulnerability"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"rawData\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Vulnerability",
+          "rawData"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"rawData\" on \"Vulnerability\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"rawData\" to jsonb",
+        "sql": "ALTER TABLE \"public\".\"Vulnerability\" ALTER COLUMN \"rawData\" TYPE jsonb USING \"rawData\"::jsonb",
+        "meta": {
+          "convertedColumn": {
+            "table": "Vulnerability",
+            "column": "rawData",
+            "by": "cast"
+          }
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"rawData\" has type \"jsonb\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Vulnerability",
+          "rawData",
+          "jsonb"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  }
+]

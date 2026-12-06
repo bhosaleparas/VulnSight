@@ -4,45 +4,65 @@
   "target": "postgres",
   "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
   "roots": {
-    "Dependencies": {
-      "model": "Dependencies",
+    "DependencyFile": {
+      "model": "DependencyFile",
       "namespace": "public"
     },
-    "DependencyFiles": {
-      "model": "DependencyFiles",
+    "Finding": {
+      "model": "Finding",
       "namespace": "public"
     },
-    "Projects": {
-      "model": "Projects",
+    "Project": {
+      "model": "Project",
       "namespace": "public"
     },
-    "Scans": {
-      "model": "Scans",
+    "Scan": {
+      "model": "Scan",
+      "namespace": "public"
+    },
+    "ScanDependency": {
+      "model": "ScanDependency",
       "namespace": "public"
     },
     "User": {
       "model": "User",
       "namespace": "public"
     },
-    "Vulnerabilities": {
-      "model": "Vulnerabilities",
+    "Vulnerability": {
+      "model": "Vulnerability",
       "namespace": "public"
     }
   },
   "domain": {
     "namespaces": {
       "public": {
-        "models": {
-          "Dependencies": {
-            "fields": {
-              "dependency_type": {
-                "nullable": true,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
+        "enum": {
+          "ScanStatus": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "PENDING",
+                "value": "PENDING"
               },
-              "ecosystem": {
+              {
+                "name": "PROCESSING",
+                "value": "PROCESSING"
+              },
+              {
+                "name": "COMPLETED",
+                "value": "COMPLETED"
+              },
+              {
+                "name": "FAILED",
+                "value": "FAILED"
+              }
+            ]
+          }
+        },
+        "models": {
+          "DependencyFile": {
+            "fields": {
+              "fileType": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
@@ -56,97 +76,191 @@
                   "kind": "scalar"
                 }
               },
-              "is_exact_version": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/bool@1",
-                  "kind": "scalar"
-                }
-              },
-              "package_name": {
+              "originalName": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
-              "package_version": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              },
-              "scan_id": {
+              "projectId": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
+              },
+              "sha256": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "sizeBytes": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "storagePath": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "uploadedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
               }
             },
             "relations": {
-              "scan": {
+              "project": {
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
                   "localFields": [
-                    "scan_id"
+                    "projectId"
                   ],
                   "targetFields": [
                     "id"
                   ]
                 },
                 "to": {
-                  "model": "Scans",
+                  "model": "Project",
                   "namespace": "public"
                 }
               },
-              "vulnerabilities": {
+              "scans": {
                 "cardinality": "1:N",
                 "on": {
                   "localFields": [
                     "id"
                   ],
                   "targetFields": [
-                    "dependency_id"
+                    "fileId"
                   ]
                 },
                 "to": {
-                  "model": "Vulnerabilities",
+                  "model": "Scan",
                   "namespace": "public"
                 }
               }
             },
             "storage": {
               "fields": {
-                "dependency_type": {
-                  "column": "dependency_type"
-                },
-                "ecosystem": {
-                  "column": "ecosystem"
+                "fileType": {
+                  "column": "fileType"
                 },
                 "id": {
                   "column": "id"
                 },
-                "is_exact_version": {
-                  "column": "is_exact_version"
+                "originalName": {
+                  "column": "originalName"
                 },
-                "package_name": {
-                  "column": "package_name"
+                "projectId": {
+                  "column": "projectId"
                 },
-                "package_version": {
-                  "column": "package_version"
+                "sha256": {
+                  "column": "sha256"
                 },
-                "scan_id": {
-                  "column": "scan_id"
+                "sizeBytes": {
+                  "column": "sizeBytes"
+                },
+                "storagePath": {
+                  "column": "storagePath"
+                },
+                "uploadedAt": {
+                  "column": "uploadedAt"
                 }
               },
               "namespaceId": "public",
-              "table": "Dependencies"
+              "table": "DependencyFile"
             }
           },
-          "DependencyFiles": {
+          "Finding": {
+            "fields": {
+              "fixedVersion": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "scanDependencyId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "vulnerabilityId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "dependency": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "scanDependencyId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "ScanDependency",
+                  "namespace": "public"
+                }
+              },
+              "vulnerability": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "vulnerabilityId"
+                  ],
+                  "targetFields": [
+                    "osvId"
+                  ]
+                },
+                "to": {
+                  "model": "Vulnerability",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "fixedVersion": {
+                  "column": "fixedVersion"
+                },
+                "scanDependencyId": {
+                  "column": "scanDependencyId"
+                },
+                "vulnerabilityId": {
+                  "column": "vulnerabilityId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "Finding"
+            }
+          },
+          "Project": {
             "fields": {
               "createdAt": {
                 "nullable": false,
@@ -158,112 +272,6 @@
                   }
                 }
               },
-              "ecosystem": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              },
-              "file_name": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              },
-              "file_size": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/int4@1",
-                  "kind": "scalar"
-                }
-              },
-              "id": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/int4@1",
-                  "kind": "scalar"
-                }
-              },
-              "project_id": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/int4@1",
-                  "kind": "scalar"
-                }
-              },
-              "storage_path": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              }
-            },
-            "relations": {
-              "project": {
-                "cardinality": "N:1",
-                "nullable": false,
-                "on": {
-                  "localFields": [
-                    "project_id"
-                  ],
-                  "targetFields": [
-                    "id"
-                  ]
-                },
-                "to": {
-                  "model": "Projects",
-                  "namespace": "public"
-                }
-              },
-              "scans": {
-                "cardinality": "1:N",
-                "on": {
-                  "localFields": [
-                    "id"
-                  ],
-                  "targetFields": [
-                    "dependency_file_id"
-                  ]
-                },
-                "to": {
-                  "model": "Scans",
-                  "namespace": "public"
-                }
-              }
-            },
-            "storage": {
-              "fields": {
-                "createdAt": {
-                  "column": "createdAt"
-                },
-                "ecosystem": {
-                  "column": "ecosystem"
-                },
-                "file_name": {
-                  "column": "file_name"
-                },
-                "file_size": {
-                  "column": "file_size"
-                },
-                "id": {
-                  "column": "id"
-                },
-                "project_id": {
-                  "column": "project_id"
-                },
-                "storage_path": {
-                  "column": "storage_path"
-                }
-              },
-              "namespaceId": "public",
-              "table": "DependencyFiles"
-            }
-          },
-          "Projects": {
-            "fields": {
               "description": {
                 "nullable": true,
                 "type": {
@@ -285,14 +293,24 @@
                   "kind": "scalar"
                 }
               },
-              "source_type": {
+              "sourceType": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
-              "user_id": {
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "userId": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -301,18 +319,18 @@
               }
             },
             "relations": {
-              "dependencyFiles": {
+              "files": {
                 "cardinality": "1:N",
                 "on": {
                   "localFields": [
                     "id"
                   ],
                   "targetFields": [
-                    "project_id"
+                    "projectId"
                   ]
                 },
                 "to": {
-                  "model": "DependencyFiles",
+                  "model": "DependencyFile",
                   "namespace": "public"
                 }
               },
@@ -321,7 +339,7 @@
                 "nullable": false,
                 "on": {
                   "localFields": [
-                    "user_id"
+                    "userId"
                   ],
                   "targetFields": [
                     "id"
@@ -335,6 +353,9 @@
             },
             "storage": {
               "fields": {
+                "createdAt": {
+                  "column": "createdAt"
+                },
                 "description": {
                   "column": "description"
                 },
@@ -344,18 +365,21 @@
                 "name": {
                   "column": "name"
                 },
-                "source_type": {
+                "sourceType": {
                   "column": "source_type"
                 },
-                "user_id": {
+                "updatedAt": {
+                  "column": "updatedAt"
+                },
+                "userId": {
                   "column": "user_id"
                 }
               },
               "namespaceId": "public",
-              "table": "Projects"
+              "table": "Project"
             }
           },
-          "Scans": {
+          "Scan": {
             "fields": {
               "completedAt": {
                 "nullable": true,
@@ -377,7 +401,14 @@
                   }
                 }
               },
-              "dependency_file_id": {
+              "errorMessage": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "fileId": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -396,16 +427,22 @@
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "ScanStatus",
+                  "namespaceId": "public",
+                  "plane": "domain"
                 }
               },
-              "total_dependencies": {
+              "totalDependencies": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
-              "vulnerable_count": {
+              "vulnerableCount": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -421,27 +458,27 @@
                     "id"
                   ],
                   "targetFields": [
-                    "scan_id"
+                    "scanId"
                   ]
                 },
                 "to": {
-                  "model": "Dependencies",
+                  "model": "ScanDependency",
                   "namespace": "public"
                 }
               },
-              "dependencyFile": {
+              "file": {
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
                   "localFields": [
-                    "dependency_file_id"
+                    "fileId"
                   ],
                   "targetFields": [
                     "id"
                   ]
                 },
                 "to": {
-                  "model": "DependencyFiles",
+                  "model": "DependencyFile",
                   "namespace": "public"
                 }
               }
@@ -454,8 +491,11 @@
                 "createdAt": {
                   "column": "createdAt"
                 },
-                "dependency_file_id": {
-                  "column": "dependency_file_id"
+                "errorMessage": {
+                  "column": "errorMessage"
+                },
+                "fileId": {
+                  "column": "fileId"
                 },
                 "id": {
                   "column": "id"
@@ -463,15 +503,128 @@
                 "status": {
                   "column": "status"
                 },
-                "total_dependencies": {
-                  "column": "total_dependencies"
+                "totalDependencies": {
+                  "column": "totalDependencies"
                 },
-                "vulnerable_count": {
-                  "column": "vulnerable_count"
+                "vulnerableCount": {
+                  "column": "vulnerableCount"
                 }
               },
               "namespaceId": "public",
-              "table": "Scans"
+              "table": "Scan"
+            }
+          },
+          "ScanDependency": {
+            "fields": {
+              "ecosystem": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "isDev": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "isDirect": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "scanId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "version": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "findings": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "scanDependencyId"
+                  ]
+                },
+                "to": {
+                  "model": "Finding",
+                  "namespace": "public"
+                }
+              },
+              "scan": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "scanId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Scan",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "ecosystem": {
+                  "column": "ecosystem"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "isDev": {
+                  "column": "isDev"
+                },
+                "isDirect": {
+                  "column": "isDirect"
+                },
+                "name": {
+                  "column": "name"
+                },
+                "scanId": {
+                  "column": "scanId"
+                },
+                "version": {
+                  "column": "version"
+                }
+              },
+              "namespaceId": "public",
+              "table": "ScanDependency"
             }
           },
           "User": {
@@ -523,11 +676,11 @@
                     "id"
                   ],
                   "targetFields": [
-                    "user_id"
+                    "userId"
                   ]
                 },
                 "to": {
-                  "model": "Projects",
+                  "model": "Project",
                   "namespace": "public"
                 }
               }
@@ -554,16 +707,33 @@
               "table": "User"
             }
           },
-          "Vulnerabilities": {
+          "Vulnerability": {
             "fields": {
-              "affected_range": {
+              "aliases": {
+                "many": {
+                  "elementNullable": false
+                },
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "cvssVector": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
-              "createdAt": {
+              "details": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "modifiedAt": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/timestamptz-date@1",
@@ -573,38 +743,27 @@
                   }
                 }
               },
-              "dependency_id": {
+              "osvId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
-              "fixed_version": {
+              "publishedAt": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
-              "id": {
+              "rawData": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
-                  "kind": "scalar"
-                }
-              },
-              "osv_id": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              },
-              "reference_url": {
-                "nullable": true,
-                "type": {
-                  "codecId": "pg/text@1",
+                  "codecId": "pg/jsonb@1",
                   "kind": "scalar"
                 }
               },
@@ -624,45 +783,44 @@
               }
             },
             "relations": {
-              "dependency": {
-                "cardinality": "N:1",
-                "nullable": false,
+              "findings": {
+                "cardinality": "1:N",
                 "on": {
                   "localFields": [
-                    "dependency_id"
+                    "osvId"
                   ],
                   "targetFields": [
-                    "id"
+                    "vulnerabilityId"
                   ]
                 },
                 "to": {
-                  "model": "Dependencies",
+                  "model": "Finding",
                   "namespace": "public"
                 }
               }
             },
             "storage": {
               "fields": {
-                "affected_range": {
-                  "column": "affected_range"
+                "aliases": {
+                  "column": "aliases"
                 },
-                "createdAt": {
-                  "column": "createdAt"
+                "cvssVector": {
+                  "column": "cvssVector"
                 },
-                "dependency_id": {
-                  "column": "dependency_id"
+                "details": {
+                  "column": "details"
                 },
-                "fixed_version": {
-                  "column": "fixed_version"
+                "modifiedAt": {
+                  "column": "modifiedAt"
                 },
-                "id": {
-                  "column": "id"
+                "osvId": {
+                  "column": "osvId"
                 },
-                "osv_id": {
-                  "column": "osv_id"
+                "publishedAt": {
+                  "column": "publishedAt"
                 },
-                "reference_url": {
-                  "column": "reference_url"
+                "rawData": {
+                  "column": "rawData"
                 },
                 "severity": {
                   "column": "severity"
@@ -672,7 +830,7 @@
                 }
               },
               "namespaceId": "public",
-              "table": "Vulnerabilities"
+              "table": "Vulnerability"
             }
           }
         }
@@ -684,20 +842,11 @@
       "public": {
         "entries": {
           "table": {
-            "Dependencies": {
+            "DependencyFile": {
               "columns": {
-                "dependency_type": {
+                "fileType": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
-                  "nullable": true
-                },
-                "ecosystem": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "default": {
-                    "kind": "literal",
-                    "value": "npm"
-                  },
                   "nullable": false
                 },
                 "id": {
@@ -709,60 +858,73 @@
                   },
                   "nullable": false
                 },
-                "is_exact_version": {
-                  "codecId": "pg/bool@1",
-                  "dataType": "pg/bool",
-                  "default": {
-                    "kind": "literal",
-                    "value": true
-                  },
-                  "nullable": false
-                },
-                "package_name": {
+                "originalName": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
                 },
-                "package_version": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
-                },
-                "scan_id": {
+                "projectId": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
                   "nullable": false
+                },
+                "sha256": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "sizeBytes": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "storagePath": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "uploadedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Dependencies_scan_id_idx_e600160e"
+                    "name": "DependencyFile_projectId_idx_a96e4d92"
                   },
                   "onDelete": "cascade",
                   "source": {
                     "columns": [
-                      "scan_id"
+                      "projectId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Dependencies"
+                    "tableName": "DependencyFile"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Scans"
+                    "tableName": "Project"
                   }
                 }
               ],
               "indexes": [
                 {
                   "columns": [
-                    "scan_id"
+                    "projectId"
                   ],
-                  "name": "Dependencies_scan_id_idx_e600160e",
-                  "prefix": "Dependencies_scan_id_idx",
+                  "name": "DependencyFile_projectId_idx_a96e4d92",
+                  "prefix": "DependencyFile_projectId_idx",
                   "unique": false
                 }
               ],
@@ -771,9 +933,100 @@
                   "id"
                 ]
               },
+              "uniques": [
+                {
+                  "columns": [
+                    "storagePath"
+                  ]
+                }
+              ]
+            },
+            "Finding": {
+              "columns": {
+                "fixedVersion": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "scanDependencyId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "vulnerabilityId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "Finding_scanDependencyId_idx_4b97241f"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "scanDependencyId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Finding"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "ScanDependency"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "Finding_vulnerabilityId_idx_faa933fd"
+                  },
+                  "source": {
+                    "columns": [
+                      "vulnerabilityId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Finding"
+                  },
+                  "target": {
+                    "columns": [
+                      "osvId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Vulnerability"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "scanDependencyId"
+                  ],
+                  "name": "Finding_scanDependencyId_idx_4b97241f",
+                  "prefix": "Finding_scanDependencyId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "vulnerabilityId"
+                  ],
+                  "name": "Finding_vulnerabilityId_idx_faa933fd",
+                  "prefix": "Finding_vulnerabilityId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "scanDependencyId",
+                  "vulnerabilityId"
+                ]
+              },
               "uniques": []
             },
-            "DependencyFiles": {
+            "Project": {
               "columns": {
                 "createdAt": {
                   "codecId": "pg/timestamptz-date@1",
@@ -787,88 +1040,6 @@
                     "precision": 3
                   }
                 },
-                "ecosystem": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
-                },
-                "file_name": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
-                },
-                "file_size": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "nullable": false
-                },
-                "id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "default": {
-                    "expression": "autoincrement()",
-                    "kind": "function"
-                  },
-                  "nullable": false
-                },
-                "project_id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "nullable": false
-                },
-                "storage_path": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
-                }
-              },
-              "foreignKeys": [
-                {
-                  "index": {
-                    "name": "DependencyFiles_project_id_idx_6ad92603"
-                  },
-                  "onDelete": "cascade",
-                  "source": {
-                    "columns": [
-                      "project_id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "DependencyFiles"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "Projects"
-                  }
-                }
-              ],
-              "indexes": [
-                {
-                  "columns": [
-                    "project_id"
-                  ],
-                  "name": "DependencyFiles_project_id_idx_6ad92603",
-                  "prefix": "DependencyFiles_project_id_idx",
-                  "unique": false
-                }
-              ],
-              "primaryKey": {
-                "columns": [
-                  "id"
-                ]
-              },
-              "uniques": [
-                {
-                  "columns": [
-                    "storage_path"
-                  ]
-                }
-              ]
-            },
-            "Projects": {
-              "columns": {
                 "description": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -893,6 +1064,14 @@
                   "dataType": "pg/text",
                   "nullable": false
                 },
+                "updatedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
                 "user_id": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
@@ -902,7 +1081,7 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Projects_user_id_idx_6c952402"
+                    "name": "Project_user_id_idx_6c952402"
                   },
                   "onDelete": "cascade",
                   "source": {
@@ -910,7 +1089,7 @@
                       "user_id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Projects"
+                    "tableName": "Project"
                   },
                   "target": {
                     "columns": [
@@ -926,8 +1105,8 @@
                   "columns": [
                     "user_id"
                   ],
-                  "name": "Projects_user_id_idx_6c952402",
-                  "prefix": "Projects_user_id_idx",
+                  "name": "Project_user_id_idx_6c952402",
+                  "prefix": "Project_user_id_idx",
                   "unique": false
                 }
               ],
@@ -939,12 +1118,20 @@
               "uniques": [
                 {
                   "columns": [
+                    "user_id",
                     "name"
                   ]
                 }
               ]
             },
-            "Scans": {
+            "Scan": {
+              "checks": [
+                {
+                  "expression": "\"status\" IN ('PENDING', 'PROCESSING', 'COMPLETED', 'FAILED')",
+                  "name": "Scan_status_check_48358bb5",
+                  "prefix": "Scan_status_check"
+                }
+              ],
               "columns": {
                 "completedAt": {
                   "codecId": "pg/timestamptz-date@1",
@@ -966,7 +1153,12 @@
                     "precision": 3
                   }
                 },
-                "dependency_file_id": {
+                "errorMessage": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "fileId": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
                   "nullable": false
@@ -985,11 +1177,17 @@
                   "dataType": "pg/text",
                   "default": {
                     "kind": "literal",
-                    "value": "pending"
+                    "value": "PENDING"
                   },
-                  "nullable": false
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "ScanStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
                 },
-                "total_dependencies": {
+                "totalDependencies": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
                   "default": {
@@ -998,7 +1196,7 @@
                   },
                   "nullable": false
                 },
-                "vulnerable_count": {
+                "vulnerableCount": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
                   "default": {
@@ -1011,32 +1209,41 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Scans_dependency_file_id_idx_daf722dc"
+                    "name": "Scan_fileId_idx_9a9e456b"
                   },
                   "onDelete": "cascade",
                   "source": {
                     "columns": [
-                      "dependency_file_id"
+                      "fileId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Scans"
+                    "tableName": "Scan"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "DependencyFiles"
+                    "tableName": "DependencyFile"
                   }
                 }
               ],
               "indexes": [
                 {
                   "columns": [
-                    "dependency_file_id"
+                    "fileId",
+                    "createdAt"
                   ],
-                  "name": "Scans_dependency_file_id_idx_daf722dc",
-                  "prefix": "Scans_dependency_file_id_idx",
+                  "name": "Scan_fileId_createdAt_idx_cf42ab33",
+                  "prefix": "Scan_fileId_createdAt_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "fileId"
+                  ],
+                  "name": "Scan_fileId_idx_9a9e456b",
+                  "prefix": "Scan_fileId_idx",
                   "unique": false
                 }
               ],
@@ -1046,6 +1253,104 @@
                 ]
               },
               "uniques": []
+            },
+            "ScanDependency": {
+              "columns": {
+                "ecosystem": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "isDev": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "isDirect": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "scanId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "version": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "ScanDependency_scanId_idx_7c201901"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "scanId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "ScanDependency"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Scan"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "scanId"
+                  ],
+                  "name": "ScanDependency_scanId_idx_7c201901",
+                  "prefix": "ScanDependency_scanId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "scanId",
+                    "ecosystem",
+                    "name",
+                    "version"
+                  ]
+                }
+              ]
             },
             "User": {
               "columns": {
@@ -1101,53 +1406,58 @@
                 }
               ]
             },
-            "Vulnerabilities": {
+            "Vulnerability": {
+              "checks": [
+                {
+                  "expression": "array_position(\"aliases\", NULL) IS NULL",
+                  "name": "Vulnerability_aliases_elem_not_null_3676266c",
+                  "prefix": "Vulnerability_aliases_elem_not_null"
+                }
+              ],
               "columns": {
-                "affected_range": {
+                "aliases": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "many": {
+                    "elementNullable": false
+                  },
+                  "nullable": false
+                },
+                "cvssVector": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
                 },
-                "createdAt": {
+                "details": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "modifiedAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
-                  "default": {
-                    "expression": "now()",
-                    "kind": "function"
-                  },
                   "nullable": false,
                   "typeParams": {
                     "precision": 3
                   }
                 },
-                "dependency_id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "nullable": false
-                },
-                "fixed_version": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": true
-                },
-                "id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "default": {
-                    "expression": "autoincrement()",
-                    "kind": "function"
-                  },
-                  "nullable": false
-                },
-                "osv_id": {
+                "osvId": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
                 },
-                "reference_url": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": true
+                "publishedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "rawData": {
+                  "codecId": "pg/jsonb@1",
+                  "dataType": "pg/jsonb",
+                  "nullable": false
                 },
                 "severity": {
                   "codecId": "pg/text@1",
@@ -1160,50 +1470,24 @@
                   "nullable": true
                 }
               },
-              "foreignKeys": [
-                {
-                  "index": {
-                    "name": "Vulnerabilities_dependency_id_idx_ca559662"
-                  },
-                  "onDelete": "cascade",
-                  "source": {
-                    "columns": [
-                      "dependency_id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "Vulnerabilities"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "Dependencies"
-                  }
-                }
-              ],
-              "indexes": [
-                {
-                  "columns": [
-                    "dependency_id"
-                  ],
-                  "name": "Vulnerabilities_dependency_id_idx_ca559662",
-                  "prefix": "Vulnerabilities_dependency_id_idx",
-                  "unique": false
-                }
-              ],
+              "foreignKeys": [],
+              "indexes": [],
               "primaryKey": {
                 "columns": [
-                  "id"
+                  "osvId"
                 ]
               },
-              "uniques": [
-                {
-                  "columns": [
-                    "dependency_id",
-                    "osv_id"
-                  ]
-                }
+              "uniques": []
+            }
+          },
+          "valueSet": {
+            "ScanStatus": {
+              "kind": "valueSet",
+              "values": [
+                "PENDING",
+                "PROCESSING",
+                "COMPLETED",
+                "FAILED"
               ]
             }
           }
@@ -1212,7 +1496,35 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "c499b6cee9c5210cd7bc848b3bb60bbb3c643ac15ae337f3174c11044ec104d5"
+    "storageHash": "d25a6e6562f04dbaba886bcfc0201848927d8c95402856608c1fe84271106501"
+  },
+  "execution": {
+    "executionHash": "72067479cd55f4c7a22368d20c2ef7e2822d78307b228c70acea39699d3cb868",
+    "mutations": {
+      "defaults": [
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "Project",
+            "field": "updatedAt",
+            "namespace": "public"
+          }
+        }
+      ]
+    }
   },
   "capabilities": {
     "postgres": {

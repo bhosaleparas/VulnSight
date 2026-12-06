@@ -18,8 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'c499b6cee9c5210cd7bc848b3bb60bbb3c643ac15ae337f3174c11044ec104d5'>;
-export type ExecutionHash = ExecutionHashBase<string>;
+  StorageHashBase<'d25a6e6562f04dbaba886bcfc0201848927d8c95402856608c1fe84271106501'>;
+export type ExecutionHash =
+  ExecutionHashBase<'72067479cd55f4c7a22368d20c2ef7e2822d78307b228c70acea39699d3cb868'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -269,7 +270,18 @@ type DefaultLiteralValue<CodecId extends string, Encoded> = CodecId extends keyo
   : Encoded;
 type ParameterizedOutputTypeFunctions = PgParameterizedOutputTypes;
 
-type FieldTypeOverrides = {};
+type FieldTypeOverrides = {
+  readonly public: {
+    readonly models: {
+      readonly Scan: {
+        readonly status: {
+          readonly output: 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED';
+          readonly input: 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED';
+        };
+      };
+    };
+  };
+};
 export type FieldOutputTypes = FieldTypesFromDomain<
   ContractBase['domain']['namespaces'],
   CodecTypes,
@@ -286,7 +298,16 @@ export type FieldInputTypes = FieldTypesFromDomain<
   'input',
   ContractBase['storage']['namespaces']
 >;
-type ColumnTypeOverrides = {};
+type ColumnTypeOverrides = {
+  readonly public: {
+    readonly Scan: {
+      readonly status: {
+        readonly output: 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED';
+        readonly input: 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED';
+      };
+    };
+  };
+};
 export type StorageColumnTypes = ColumnTypesFromStorage<
   ContractBase['storage'],
   CodecTypes,
@@ -303,51 +324,63 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
-  export type public_Dependencies = {
-    dependency_type: FieldOutputTypes['public']['Dependencies']['dependency_type'];
-    ecosystem: FieldOutputTypes['public']['Dependencies']['ecosystem'];
-    id: FieldOutputTypes['public']['Dependencies']['id'];
-    is_exact_version: FieldOutputTypes['public']['Dependencies']['is_exact_version'];
-    package_name: FieldOutputTypes['public']['Dependencies']['package_name'];
-    package_version: FieldOutputTypes['public']['Dependencies']['package_version'];
-    scan_id: FieldOutputTypes['public']['Dependencies']['scan_id'];
-    scan: public_Scans;
-    vulnerabilities: public_Vulnerabilities[];
-    readonly [RelationKeys]?: 'scan' | 'vulnerabilities';
-  };
-  export type public_DependencyFiles = {
-    createdAt: FieldOutputTypes['public']['DependencyFiles']['createdAt'];
-    ecosystem: FieldOutputTypes['public']['DependencyFiles']['ecosystem'];
-    file_name: FieldOutputTypes['public']['DependencyFiles']['file_name'];
-    file_size: FieldOutputTypes['public']['DependencyFiles']['file_size'];
-    id: FieldOutputTypes['public']['DependencyFiles']['id'];
-    project_id: FieldOutputTypes['public']['DependencyFiles']['project_id'];
-    storage_path: FieldOutputTypes['public']['DependencyFiles']['storage_path'];
-    project: public_Projects;
-    scans: public_Scans[];
+  export type public_DependencyFile = {
+    fileType: FieldOutputTypes['public']['DependencyFile']['fileType'];
+    id: FieldOutputTypes['public']['DependencyFile']['id'];
+    originalName: FieldOutputTypes['public']['DependencyFile']['originalName'];
+    projectId: FieldOutputTypes['public']['DependencyFile']['projectId'];
+    sha256: FieldOutputTypes['public']['DependencyFile']['sha256'];
+    sizeBytes: FieldOutputTypes['public']['DependencyFile']['sizeBytes'];
+    storagePath: FieldOutputTypes['public']['DependencyFile']['storagePath'];
+    uploadedAt: FieldOutputTypes['public']['DependencyFile']['uploadedAt'];
+    project: public_Project;
+    scans: public_Scan[];
     readonly [RelationKeys]?: 'project' | 'scans';
   };
-  export type public_Projects = {
-    description: FieldOutputTypes['public']['Projects']['description'];
-    id: FieldOutputTypes['public']['Projects']['id'];
-    name: FieldOutputTypes['public']['Projects']['name'];
-    source_type: FieldOutputTypes['public']['Projects']['source_type'];
-    user_id: FieldOutputTypes['public']['Projects']['user_id'];
-    dependencyFiles: public_DependencyFiles[];
-    user: public_User;
-    readonly [RelationKeys]?: 'dependencyFiles' | 'user';
+  export type public_Finding = {
+    fixedVersion: FieldOutputTypes['public']['Finding']['fixedVersion'];
+    scanDependencyId: FieldOutputTypes['public']['Finding']['scanDependencyId'];
+    vulnerabilityId: FieldOutputTypes['public']['Finding']['vulnerabilityId'];
+    dependency: public_ScanDependency;
+    vulnerability: public_Vulnerability;
+    readonly [RelationKeys]?: 'dependency' | 'vulnerability';
   };
-  export type public_Scans = {
-    completedAt: FieldOutputTypes['public']['Scans']['completedAt'];
-    createdAt: FieldOutputTypes['public']['Scans']['createdAt'];
-    dependency_file_id: FieldOutputTypes['public']['Scans']['dependency_file_id'];
-    id: FieldOutputTypes['public']['Scans']['id'];
-    status: FieldOutputTypes['public']['Scans']['status'];
-    total_dependencies: FieldOutputTypes['public']['Scans']['total_dependencies'];
-    vulnerable_count: FieldOutputTypes['public']['Scans']['vulnerable_count'];
-    dependencies: public_Dependencies[];
-    dependencyFile: public_DependencyFiles;
-    readonly [RelationKeys]?: 'dependencies' | 'dependencyFile';
+  export type public_Project = {
+    createdAt: FieldOutputTypes['public']['Project']['createdAt'];
+    description: FieldOutputTypes['public']['Project']['description'];
+    id: FieldOutputTypes['public']['Project']['id'];
+    name: FieldOutputTypes['public']['Project']['name'];
+    sourceType: FieldOutputTypes['public']['Project']['sourceType'];
+    updatedAt: FieldOutputTypes['public']['Project']['updatedAt'];
+    userId: FieldOutputTypes['public']['Project']['userId'];
+    files: public_DependencyFile[];
+    user: public_User;
+    readonly [RelationKeys]?: 'files' | 'user';
+  };
+  export type public_Scan = {
+    completedAt: FieldOutputTypes['public']['Scan']['completedAt'];
+    createdAt: FieldOutputTypes['public']['Scan']['createdAt'];
+    errorMessage: FieldOutputTypes['public']['Scan']['errorMessage'];
+    fileId: FieldOutputTypes['public']['Scan']['fileId'];
+    id: FieldOutputTypes['public']['Scan']['id'];
+    status: FieldOutputTypes['public']['Scan']['status'];
+    totalDependencies: FieldOutputTypes['public']['Scan']['totalDependencies'];
+    vulnerableCount: FieldOutputTypes['public']['Scan']['vulnerableCount'];
+    dependencies: public_ScanDependency[];
+    file: public_DependencyFile;
+    readonly [RelationKeys]?: 'dependencies' | 'file';
+  };
+  export type public_ScanDependency = {
+    ecosystem: FieldOutputTypes['public']['ScanDependency']['ecosystem'];
+    id: FieldOutputTypes['public']['ScanDependency']['id'];
+    isDev: FieldOutputTypes['public']['ScanDependency']['isDev'];
+    isDirect: FieldOutputTypes['public']['ScanDependency']['isDirect'];
+    name: FieldOutputTypes['public']['ScanDependency']['name'];
+    scanId: FieldOutputTypes['public']['ScanDependency']['scanId'];
+    version: FieldOutputTypes['public']['ScanDependency']['version'];
+    findings: public_Finding[];
+    scan: public_Scan;
+    readonly [RelationKeys]?: 'findings' | 'scan';
   };
   export type public_User = {
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
@@ -355,32 +388,33 @@ export namespace Models {
     id: FieldOutputTypes['public']['User']['id'];
     name: FieldOutputTypes['public']['User']['name'];
     password: FieldOutputTypes['public']['User']['password'];
-    projects: public_Projects[];
+    projects: public_Project[];
     readonly [RelationKeys]?: 'projects';
   };
-  export type public_Vulnerabilities = {
-    affected_range: FieldOutputTypes['public']['Vulnerabilities']['affected_range'];
-    createdAt: FieldOutputTypes['public']['Vulnerabilities']['createdAt'];
-    dependency_id: FieldOutputTypes['public']['Vulnerabilities']['dependency_id'];
-    fixed_version: FieldOutputTypes['public']['Vulnerabilities']['fixed_version'];
-    id: FieldOutputTypes['public']['Vulnerabilities']['id'];
-    osv_id: FieldOutputTypes['public']['Vulnerabilities']['osv_id'];
-    reference_url: FieldOutputTypes['public']['Vulnerabilities']['reference_url'];
-    severity: FieldOutputTypes['public']['Vulnerabilities']['severity'];
-    summary: FieldOutputTypes['public']['Vulnerabilities']['summary'];
-    dependency: public_Dependencies;
-    readonly [RelationKeys]?: 'dependency';
+  export type public_Vulnerability = {
+    aliases: FieldOutputTypes['public']['Vulnerability']['aliases'];
+    cvssVector: FieldOutputTypes['public']['Vulnerability']['cvssVector'];
+    details: FieldOutputTypes['public']['Vulnerability']['details'];
+    modifiedAt: FieldOutputTypes['public']['Vulnerability']['modifiedAt'];
+    osvId: FieldOutputTypes['public']['Vulnerability']['osvId'];
+    publishedAt: FieldOutputTypes['public']['Vulnerability']['publishedAt'];
+    rawData: FieldOutputTypes['public']['Vulnerability']['rawData'];
+    severity: FieldOutputTypes['public']['Vulnerability']['severity'];
+    summary: FieldOutputTypes['public']['Vulnerability']['summary'];
+    findings: public_Finding[];
+    readonly [RelationKeys]?: 'findings';
   };
 }
 
 export declare const models: {
   public: {
-    Dependencies: Models.public_Dependencies;
-    DependencyFiles: Models.public_DependencyFiles;
-    Projects: Models.public_Projects;
-    Scans: Models.public_Scans;
+    DependencyFile: Models.public_DependencyFile;
+    Finding: Models.public_Finding;
+    Project: Models.public_Project;
+    Scan: Models.public_Scan;
+    ScanDependency: Models.public_ScanDependency;
     User: Models.public_User;
-    Vulnerabilities: Models.public_Vulnerabilities;
+    Vulnerability: Models.public_Vulnerability;
   };
 };
 
@@ -402,22 +436,12 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
-            readonly Dependencies: {
+            readonly DependencyFile: {
               columns: {
-                readonly dependency_type: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
-                  readonly many: false;
-                };
-                readonly ecosystem: {
+                readonly fileType: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'literal';
-                    readonly value: DefaultLiteralValue<'pg/text@1', 'npm'>;
-                  };
                   readonly many: false;
                 };
                 readonly id: {
@@ -430,42 +454,52 @@ type ContractBase = Omit<
                   };
                   readonly many: false;
                 };
-                readonly is_exact_version: {
-                  readonly dataType: 'pg/bool';
-                  readonly codecId: 'pg/bool@1';
-                  readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'literal';
-                    readonly value: DefaultLiteralValue<'pg/bool@1', true>;
-                  };
-                  readonly many: false;
-                };
-                readonly package_name: {
+                readonly originalName: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly package_version: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly scan_id: {
+                readonly projectId: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly sha256: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly sizeBytes: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly storagePath: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly uploadedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
               };
               primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [];
+              uniques: readonly [{ readonly columns: readonly ['storagePath'] }];
               indexes: readonly [
                 {
-                  readonly name: 'Dependencies_scan_id_idx_e600160e';
-                  readonly prefix: 'Dependencies_scan_id_idx';
-                  readonly columns: readonly ['scan_id'];
+                  readonly name: 'DependencyFile_projectId_idx_a96e4d92';
+                  readonly prefix: 'DependencyFile_projectId_idx';
+                  readonly columns: readonly ['projectId'];
                   readonly unique: false;
                 },
               ];
@@ -473,18 +507,82 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Dependencies';
-                    readonly columns: readonly ['scan_id'];
+                    readonly tableName: 'DependencyFile';
+                    readonly columns: readonly ['projectId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Scans';
+                    readonly tableName: 'Project';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly DependencyFiles: {
+            readonly Finding: {
+              columns: {
+                readonly fixedVersion: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly scanDependencyId: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly vulnerabilityId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['scanDependencyId', 'vulnerabilityId'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'Finding_scanDependencyId_idx_4b97241f';
+                  readonly prefix: 'Finding_scanDependencyId_idx';
+                  readonly columns: readonly ['scanDependencyId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'Finding_vulnerabilityId_idx_faa933fd';
+                  readonly prefix: 'Finding_vulnerabilityId_idx';
+                  readonly columns: readonly ['vulnerabilityId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Finding';
+                    readonly columns: readonly ['scanDependencyId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ScanDependency';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Finding';
+                    readonly columns: readonly ['vulnerabilityId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Vulnerability';
+                    readonly columns: readonly ['osvId'];
+                  };
+                },
+              ];
+            };
+            readonly Project: {
               columns: {
                 readonly createdAt: {
                   readonly dataType: 'pg/timestamptz';
@@ -494,74 +592,6 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
-                readonly ecosystem: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly file_name: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly file_size: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly id: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'function';
-                    readonly expression: 'autoincrement()';
-                  };
-                  readonly many: false;
-                };
-                readonly project_id: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly storage_path: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-              };
-              primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [{ readonly columns: readonly ['storage_path'] }];
-              indexes: readonly [
-                {
-                  readonly name: 'DependencyFiles_project_id_idx_6ad92603';
-                  readonly prefix: 'DependencyFiles_project_id_idx';
-                  readonly columns: readonly ['project_id'];
-                  readonly unique: false;
-                },
-              ];
-              foreignKeys: readonly [
-                {
-                  readonly source: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'DependencyFiles';
-                    readonly columns: readonly ['project_id'];
-                  };
-                  readonly target: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Projects';
-                    readonly columns: readonly ['id'];
-                  };
-                },
-              ];
-            };
-            readonly Projects: {
-              columns: {
                 readonly description: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
@@ -590,6 +620,13 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
                 readonly user_id: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
@@ -598,11 +635,11 @@ type ContractBase = Omit<
                 };
               };
               primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [{ readonly columns: readonly ['name'] }];
+              uniques: readonly [{ readonly columns: readonly ['user_id', 'name'] }];
               indexes: readonly [
                 {
-                  readonly name: 'Projects_user_id_idx_6c952402';
-                  readonly prefix: 'Projects_user_id_idx';
+                  readonly name: 'Project_user_id_idx_6c952402';
+                  readonly prefix: 'Project_user_id_idx';
                   readonly columns: readonly ['user_id'];
                   readonly unique: false;
                 },
@@ -611,7 +648,7 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Projects';
+                    readonly tableName: 'Project';
                     readonly columns: readonly ['user_id'];
                   };
                   readonly target: {
@@ -622,7 +659,7 @@ type ContractBase = Omit<
                 },
               ];
             };
-            readonly Scans: {
+            readonly Scan: {
               columns: {
                 readonly completedAt: {
                   readonly dataType: 'pg/timestamptz';
@@ -639,7 +676,13 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
-                readonly dependency_file_id: {
+                readonly errorMessage: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly fileId: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
@@ -661,11 +704,11 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly default: {
                     readonly kind: 'literal';
-                    readonly value: DefaultLiteralValue<'pg/text@1', 'pending'>;
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'PENDING'>;
                   };
                   readonly many: false;
                 };
-                readonly total_dependencies: {
+                readonly totalDependencies: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
@@ -675,7 +718,7 @@ type ContractBase = Omit<
                   };
                   readonly many: false;
                 };
-                readonly vulnerable_count: {
+                readonly vulnerableCount: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
@@ -690,9 +733,15 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'Scans_dependency_file_id_idx_daf722dc';
-                  readonly prefix: 'Scans_dependency_file_id_idx';
-                  readonly columns: readonly ['dependency_file_id'];
+                  readonly name: 'Scan_fileId_createdAt_idx_cf42ab33';
+                  readonly prefix: 'Scan_fileId_createdAt_idx';
+                  readonly columns: readonly ['fileId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'Scan_fileId_idx_9a9e456b';
+                  readonly prefix: 'Scan_fileId_idx';
+                  readonly columns: readonly ['fileId'];
                   readonly unique: false;
                 },
               ];
@@ -700,12 +749,96 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Scans';
-                    readonly columns: readonly ['dependency_file_id'];
+                    readonly tableName: 'Scan';
+                    readonly columns: readonly ['fileId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'DependencyFiles';
+                    readonly tableName: 'DependencyFile';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly ScanDependency: {
+              columns: {
+                readonly ecosystem: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly isDev: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly isDirect: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly scanId: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly version: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [
+                { readonly columns: readonly ['scanId', 'ecosystem', 'name', 'version'] },
+              ];
+              indexes: readonly [
+                {
+                  readonly name: 'ScanDependency_scanId_idx_7c201901';
+                  readonly prefix: 'ScanDependency_scanId_idx';
+                  readonly columns: readonly ['scanId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ScanDependency';
+                    readonly columns: readonly ['scanId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Scan';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -755,54 +888,50 @@ type ContractBase = Omit<
               indexes: readonly [];
               foreignKeys: readonly [];
             };
-            readonly Vulnerabilities: {
+            readonly Vulnerability: {
               columns: {
-                readonly affected_range: {
+                readonly aliases: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: { readonly elementNullable: false };
+                };
+                readonly cvssVector: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: true;
                   readonly many: false;
                 };
-                readonly createdAt: {
+                readonly details: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly modifiedAt: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: false;
-                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
-                readonly dependency_id: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
+                readonly osvId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly fixed_version: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
+                readonly publishedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
-                readonly id: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
+                readonly rawData: {
+                  readonly dataType: 'pg/jsonb';
+                  readonly codecId: 'pg/jsonb@1';
                   readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'function';
-                    readonly expression: 'autoincrement()';
-                  };
-                  readonly many: false;
-                };
-                readonly osv_id: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly reference_url: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly severity: {
@@ -818,30 +947,16 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
               };
-              primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [{ readonly columns: readonly ['dependency_id', 'osv_id'] }];
-              indexes: readonly [
-                {
-                  readonly name: 'Vulnerabilities_dependency_id_idx_ca559662';
-                  readonly prefix: 'Vulnerabilities_dependency_id_idx';
-                  readonly columns: readonly ['dependency_id'];
-                  readonly unique: false;
-                },
-              ];
-              foreignKeys: readonly [
-                {
-                  readonly source: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Vulnerabilities';
-                    readonly columns: readonly ['dependency_id'];
-                  };
-                  readonly target: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Dependencies';
-                    readonly columns: readonly ['id'];
-                  };
-                },
-              ];
+              primaryKey: { readonly columns: readonly ['osvId'] };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
+          };
+          readonly valueSet: {
+            readonly ScanStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['PENDING', 'PROCESSING', 'COMPLETED', 'FAILED'];
             };
           };
         };
@@ -854,33 +969,30 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
-    readonly Dependencies: {
+    readonly DependencyFile: {
       readonly namespace: 'public' & NamespaceId;
-      readonly model: 'Dependencies';
+      readonly model: 'DependencyFile';
     };
-    readonly DependencyFiles: {
+    readonly Finding: { readonly namespace: 'public' & NamespaceId; readonly model: 'Finding' };
+    readonly Project: { readonly namespace: 'public' & NamespaceId; readonly model: 'Project' };
+    readonly Scan: { readonly namespace: 'public' & NamespaceId; readonly model: 'Scan' };
+    readonly ScanDependency: {
       readonly namespace: 'public' & NamespaceId;
-      readonly model: 'DependencyFiles';
+      readonly model: 'ScanDependency';
     };
-    readonly Projects: { readonly namespace: 'public' & NamespaceId; readonly model: 'Projects' };
-    readonly Scans: { readonly namespace: 'public' & NamespaceId; readonly model: 'Scans' };
     readonly User: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
-    readonly Vulnerabilities: {
+    readonly Vulnerability: {
       readonly namespace: 'public' & NamespaceId;
-      readonly model: 'Vulnerabilities';
+      readonly model: 'Vulnerability';
     };
   };
   readonly domain: {
     readonly namespaces: {
       readonly public: {
         readonly models: {
-          readonly Dependencies: {
+          readonly DependencyFile: {
             readonly fields: {
-              readonly dependency_type: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly ecosystem: {
+              readonly fileType: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
@@ -888,63 +1000,124 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
-              readonly is_exact_version: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
-              };
-              readonly package_name: {
+              readonly originalName: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly package_version: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly scan_id: {
+              readonly projectId: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
+              readonly sha256: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly sizeBytes: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly storagePath: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly uploadedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
             };
             readonly relations: {
-              readonly scan: {
+              readonly project: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Scans';
+                  readonly model: 'Project';
                 };
                 readonly cardinality: 'N:1';
                 readonly nullable: false;
                 readonly on: {
-                  readonly localFields: readonly ['scan_id'];
+                  readonly localFields: readonly ['projectId'];
                   readonly targetFields: readonly ['id'];
                 };
               };
-              readonly vulnerabilities: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Vulnerabilities';
-                };
+              readonly scans: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Scan' };
                 readonly cardinality: '1:N';
                 readonly on: {
                   readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['dependency_id'];
+                  readonly targetFields: readonly ['fileId'];
                 };
               };
             };
             readonly storage: {
-              readonly table: 'Dependencies';
+              readonly table: 'DependencyFile';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly dependency_type: { readonly column: 'dependency_type' };
-                readonly ecosystem: { readonly column: 'ecosystem' };
+                readonly fileType: { readonly column: 'fileType' };
                 readonly id: { readonly column: 'id' };
-                readonly is_exact_version: { readonly column: 'is_exact_version' };
-                readonly package_name: { readonly column: 'package_name' };
-                readonly package_version: { readonly column: 'package_version' };
-                readonly scan_id: { readonly column: 'scan_id' };
+                readonly originalName: { readonly column: 'originalName' };
+                readonly projectId: { readonly column: 'projectId' };
+                readonly sha256: { readonly column: 'sha256' };
+                readonly sizeBytes: { readonly column: 'sizeBytes' };
+                readonly storagePath: { readonly column: 'storagePath' };
+                readonly uploadedAt: { readonly column: 'uploadedAt' };
               };
             };
           };
-          readonly DependencyFiles: {
+          readonly Finding: {
+            readonly fields: {
+              readonly fixedVersion: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly scanDependencyId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly vulnerabilityId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly dependency: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ScanDependency';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['scanDependencyId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly vulnerability: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Vulnerability';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['vulnerabilityId'];
+                  readonly targetFields: readonly ['osvId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'Finding';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly fixedVersion: { readonly column: 'fixedVersion' };
+                readonly scanDependencyId: { readonly column: 'scanDependencyId' };
+                readonly vulnerabilityId: { readonly column: 'vulnerabilityId' };
+              };
+            };
+          };
+          readonly Project: {
             readonly fields: {
               readonly createdAt: {
                 readonly nullable: false;
@@ -954,72 +1127,6 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly ecosystem: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly file_name: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly file_size: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
-              };
-              readonly id: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
-              };
-              readonly project_id: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
-              };
-              readonly storage_path: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-            };
-            readonly relations: {
-              readonly project: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Projects';
-                };
-                readonly cardinality: 'N:1';
-                readonly nullable: false;
-                readonly on: {
-                  readonly localFields: readonly ['project_id'];
-                  readonly targetFields: readonly ['id'];
-                };
-              };
-              readonly scans: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Scans';
-                };
-                readonly cardinality: '1:N';
-                readonly on: {
-                  readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['dependency_file_id'];
-                };
-              };
-            };
-            readonly storage: {
-              readonly table: 'DependencyFiles';
-              readonly namespaceId: 'public';
-              readonly fields: {
-                readonly createdAt: { readonly column: 'createdAt' };
-                readonly ecosystem: { readonly column: 'ecosystem' };
-                readonly file_name: { readonly column: 'file_name' };
-                readonly file_size: { readonly column: 'file_size' };
-                readonly id: { readonly column: 'id' };
-                readonly project_id: { readonly column: 'project_id' };
-                readonly storage_path: { readonly column: 'storage_path' };
-              };
-            };
-          };
-          readonly Projects: {
-            readonly fields: {
               readonly description: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -1032,25 +1139,33 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly source_type: {
+              readonly sourceType: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly user_id: {
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly userId: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
             };
             readonly relations: {
-              readonly dependencyFiles: {
+              readonly files: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'DependencyFiles';
+                  readonly model: 'DependencyFile';
                 };
                 readonly cardinality: '1:N';
                 readonly on: {
                   readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['project_id'];
+                  readonly targetFields: readonly ['projectId'];
                 };
               };
               readonly user: {
@@ -1058,24 +1173,26 @@ type ContractBase = Omit<
                 readonly cardinality: 'N:1';
                 readonly nullable: false;
                 readonly on: {
-                  readonly localFields: readonly ['user_id'];
+                  readonly localFields: readonly ['userId'];
                   readonly targetFields: readonly ['id'];
                 };
               };
             };
             readonly storage: {
-              readonly table: 'Projects';
+              readonly table: 'Project';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
                 readonly description: { readonly column: 'description' };
                 readonly id: { readonly column: 'id' };
                 readonly name: { readonly column: 'name' };
-                readonly source_type: { readonly column: 'source_type' };
-                readonly user_id: { readonly column: 'user_id' };
+                readonly sourceType: { readonly column: 'source_type' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+                readonly userId: { readonly column: 'user_id' };
               };
             };
           };
-          readonly Scans: {
+          readonly Scan: {
             readonly fields: {
               readonly completedAt: {
                 readonly nullable: true;
@@ -1093,7 +1210,11 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly dependency_file_id: {
+              readonly errorMessage: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly fileId: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
@@ -1105,11 +1226,11 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly total_dependencies: {
+              readonly totalDependencies: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
-              readonly vulnerable_count: {
+              readonly vulnerableCount: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
@@ -1118,38 +1239,106 @@ type ContractBase = Omit<
               readonly dependencies: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Dependencies';
+                  readonly model: 'ScanDependency';
                 };
                 readonly cardinality: '1:N';
                 readonly on: {
                   readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['scan_id'];
+                  readonly targetFields: readonly ['scanId'];
                 };
               };
-              readonly dependencyFile: {
+              readonly file: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'DependencyFiles';
+                  readonly model: 'DependencyFile';
                 };
                 readonly cardinality: 'N:1';
                 readonly nullable: false;
                 readonly on: {
-                  readonly localFields: readonly ['dependency_file_id'];
+                  readonly localFields: readonly ['fileId'];
                   readonly targetFields: readonly ['id'];
                 };
               };
             };
             readonly storage: {
-              readonly table: 'Scans';
+              readonly table: 'Scan';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly completedAt: { readonly column: 'completedAt' };
                 readonly createdAt: { readonly column: 'createdAt' };
-                readonly dependency_file_id: { readonly column: 'dependency_file_id' };
+                readonly errorMessage: { readonly column: 'errorMessage' };
+                readonly fileId: { readonly column: 'fileId' };
                 readonly id: { readonly column: 'id' };
                 readonly status: { readonly column: 'status' };
-                readonly total_dependencies: { readonly column: 'total_dependencies' };
-                readonly vulnerable_count: { readonly column: 'vulnerable_count' };
+                readonly totalDependencies: { readonly column: 'totalDependencies' };
+                readonly vulnerableCount: { readonly column: 'vulnerableCount' };
+              };
+            };
+          };
+          readonly ScanDependency: {
+            readonly fields: {
+              readonly ecosystem: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly isDev: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly isDirect: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly scanId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly version: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly findings: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Finding';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['scanDependencyId'];
+                };
+              };
+              readonly scan: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Scan' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['scanId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'ScanDependency';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly ecosystem: { readonly column: 'ecosystem' };
+                readonly id: { readonly column: 'id' };
+                readonly isDev: { readonly column: 'isDev' };
+                readonly isDirect: { readonly column: 'isDirect' };
+                readonly name: { readonly column: 'name' };
+                readonly scanId: { readonly column: 'scanId' };
+                readonly version: { readonly column: 'version' };
               };
             };
           };
@@ -1184,12 +1373,12 @@ type ContractBase = Omit<
               readonly projects: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Projects';
+                  readonly model: 'Project';
                 };
                 readonly cardinality: '1:N';
                 readonly on: {
                   readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['user_id'];
+                  readonly targetFields: readonly ['userId'];
                 };
               };
             };
@@ -1205,13 +1394,22 @@ type ContractBase = Omit<
               };
             };
           };
-          readonly Vulnerabilities: {
+          readonly Vulnerability: {
             readonly fields: {
-              readonly affected_range: {
+              readonly aliases: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+                readonly many: { readonly elementNullable: false };
+              };
+              readonly cvssVector: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly createdAt: {
+              readonly details: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly modifiedAt: {
                 readonly nullable: false;
                 readonly type: {
                   readonly kind: 'scalar';
@@ -1219,25 +1417,21 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly dependency_id: {
+              readonly osvId: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly fixed_version: {
+              readonly publishedAt: {
                 readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
               };
-              readonly id: {
+              readonly rawData: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
-              };
-              readonly osv_id: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly reference_url: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/jsonb@1' };
               };
               readonly severity: {
                 readonly nullable: true;
@@ -1249,35 +1443,53 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
-              readonly dependency: {
+              readonly findings: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Dependencies';
+                  readonly model: 'Finding';
                 };
-                readonly cardinality: 'N:1';
-                readonly nullable: false;
+                readonly cardinality: '1:N';
                 readonly on: {
-                  readonly localFields: readonly ['dependency_id'];
-                  readonly targetFields: readonly ['id'];
+                  readonly localFields: readonly ['osvId'];
+                  readonly targetFields: readonly ['vulnerabilityId'];
                 };
               };
             };
             readonly storage: {
-              readonly table: 'Vulnerabilities';
+              readonly table: 'Vulnerability';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly affected_range: { readonly column: 'affected_range' };
-                readonly createdAt: { readonly column: 'createdAt' };
-                readonly dependency_id: { readonly column: 'dependency_id' };
-                readonly fixed_version: { readonly column: 'fixed_version' };
-                readonly id: { readonly column: 'id' };
-                readonly osv_id: { readonly column: 'osv_id' };
-                readonly reference_url: { readonly column: 'reference_url' };
+                readonly aliases: { readonly column: 'aliases' };
+                readonly cvssVector: { readonly column: 'cvssVector' };
+                readonly details: { readonly column: 'details' };
+                readonly modifiedAt: { readonly column: 'modifiedAt' };
+                readonly osvId: { readonly column: 'osvId' };
+                readonly publishedAt: { readonly column: 'publishedAt' };
+                readonly rawData: { readonly column: 'rawData' };
                 readonly severity: { readonly column: 'severity' };
                 readonly summary: { readonly column: 'summary' };
               };
             };
           };
+        };
+        readonly enum: {
+          readonly ScanStatus: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'PENDING'; readonly value: 'PENDING' },
+              { readonly name: 'PROCESSING'; readonly value: 'PROCESSING' },
+              { readonly name: 'COMPLETED'; readonly value: 'COMPLETED' },
+              { readonly name: 'FAILED'; readonly value: 'FAILED' },
+            ];
+          };
+        };
+        readonly enumMemberTypes?: {
+          readonly ScanStatus: readonly [
+            { readonly name: 'PENDING'; readonly value: 'PENDING' },
+            { readonly name: 'PROCESSING'; readonly value: 'PROCESSING' },
+            { readonly name: 'COMPLETED'; readonly value: 'COMPLETED' },
+            { readonly name: 'FAILED'; readonly value: 'FAILED' },
+          ];
         };
       };
     };
@@ -1314,6 +1526,30 @@ type ContractBase = Omit<
     };
   };
   readonly extensions: {};
+  readonly execution: {
+    readonly executionHash: ExecutionHash;
+    readonly mutations: {
+      readonly defaults: readonly [
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'Project';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+      ];
+    };
+  };
   readonly meta: {};
   readonly profileHash: ProfileHash;
 };
