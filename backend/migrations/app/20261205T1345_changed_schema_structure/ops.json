@@ -1,0 +1,1313 @@
+[
+  {
+    "id": "dropTable.Vulnerabilities",
+    "label": "Drop table \"Vulnerabilities\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Vulnerabilities"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Vulnerabilities\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Vulnerabilities\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Vulnerabilities\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop table \"Vulnerabilities\"",
+        "sql": "DROP TABLE \"public\".\"Vulnerabilities\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Vulnerabilities\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Vulnerabilities\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Vulnerabilities\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropTable.Dependencies",
+    "label": "Drop table \"Dependencies\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Dependencies"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Dependencies\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Dependencies\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Dependencies\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop table \"Dependencies\"",
+        "sql": "DROP TABLE \"public\".\"Dependencies\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Dependencies\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Dependencies\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Dependencies\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropTable.Scans",
+    "label": "Drop table \"Scans\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Scans"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Scans\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Scans\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Scans\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop table \"Scans\"",
+        "sql": "DROP TABLE \"public\".\"Scans\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Scans\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Scans\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Scans\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropTable.DependencyFiles",
+    "label": "Drop table \"DependencyFiles\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "DependencyFiles"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"DependencyFiles\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"DependencyFiles\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"DependencyFiles\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop table \"DependencyFiles\"",
+        "sql": "DROP TABLE \"public\".\"DependencyFiles\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"DependencyFiles\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"DependencyFiles\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"DependencyFiles\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropTable.Projects",
+    "label": "Drop table \"Projects\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Projects"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Projects\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Projects\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Projects\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop table \"Projects\"",
+        "sql": "DROP TABLE \"public\".\"Projects\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Projects\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Projects\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Projects\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.DependencyFile",
+    "label": "Create table \"DependencyFile\"",
+    "summary": "Creates table \"DependencyFile\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "DependencyFile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"DependencyFile\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"DependencyFile\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"DependencyFile\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"DependencyFile\"",
+        "sql": "CREATE TABLE \"public\".\"DependencyFile\" (\n  \"fileType\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"originalName\" text NOT NULL,\n  \"projectId\" int4 NOT NULL,\n  \"sha256\" text NOT NULL,\n  \"sizeBytes\" int4 NOT NULL,\n  \"storagePath\" text NOT NULL,\n  \"uploadedAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"DependencyFile\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"DependencyFile\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"DependencyFile\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Finding",
+    "label": "Create table \"Finding\"",
+    "summary": "Creates table \"Finding\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Finding"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Finding\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Finding\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Finding\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Finding\"",
+        "sql": "CREATE TABLE \"public\".\"Finding\" (\n  \"fixedVersion\" text,\n  \"scanDependencyId\" int4 NOT NULL,\n  \"vulnerabilityId\" text NOT NULL,\n  PRIMARY KEY (\"scanDependencyId\", \"vulnerabilityId\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Finding\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Finding\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Finding\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Project",
+    "label": "Create table \"Project\"",
+    "summary": "Creates table \"Project\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Project"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Project\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Project\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Project\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Project\"",
+        "sql": "CREATE TABLE \"public\".\"Project\" (\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"description\" text,\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  \"source_type\" text NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  \"user_id\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Project\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Project\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Project\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Scan",
+    "label": "Create table \"Scan\"",
+    "summary": "Creates table \"Scan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Scan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Scan\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Scan\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Scan\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Scan\"",
+        "sql": "CREATE TABLE \"public\".\"Scan\" (\n  \"completedAt\" timestamptz(3),\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"errorMessage\" text,\n  \"fileId\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"status\" text DEFAULT 'PENDING' NOT NULL,\n  \"totalDependencies\" int4 DEFAULT 0 NOT NULL,\n  \"vulnerableCount\" int4 DEFAULT 0 NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"Scan_status_check_48358bb5\" CHECK (\"status\" IN ('PENDING', 'PROCESSING', 'COMPLETED', 'FAILED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Scan\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Scan\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Scan\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.ScanDependency",
+    "label": "Create table \"ScanDependency\"",
+    "summary": "Creates table \"ScanDependency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "ScanDependency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"ScanDependency\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ScanDependency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"ScanDependency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"ScanDependency\"",
+        "sql": "CREATE TABLE \"public\".\"ScanDependency\" (\n  \"ecosystem\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"isDev\" bool DEFAULT false NOT NULL,\n  \"isDirect\" bool DEFAULT true NOT NULL,\n  \"name\" text NOT NULL,\n  \"scanId\" int4 NOT NULL,\n  \"version\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"ScanDependency\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"ScanDependency\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"ScanDependency\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Vulnerability",
+    "label": "Create table \"Vulnerability\"",
+    "summary": "Creates table \"Vulnerability\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Vulnerability"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Vulnerability\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Vulnerability\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Vulnerability\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Vulnerability\"",
+        "sql": "CREATE TABLE \"public\".\"Vulnerability\" (\n  \"aliases\" text[] NOT NULL,\n  \"cvssVector\" text,\n  \"details\" text,\n  \"modifiedAt\" timestamptz(3) NOT NULL,\n  \"osvId\" text NOT NULL,\n  \"publishedAt\" timestamptz(3),\n  \"rawData\" json NOT NULL,\n  \"severity\" text,\n  \"summary\" text,\n  PRIMARY KEY (\"osvId\"),\n  CONSTRAINT \"Vulnerability_aliases_elem_not_null_3676266c\" CHECK (array_position(\"aliases\", NULL) IS NULL)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Vulnerability\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Vulnerability\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Vulnerability\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.DependencyFile.DependencyFile_storagePath_key",
+    "label": "Add unique constraint on \"DependencyFile\" (storagePath)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "DependencyFile_storagePath_key",
+        "table": "DependencyFile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"DependencyFile_storagePath_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "DependencyFile_storagePath_key",
+          "public",
+          "\"public\".\"DependencyFile\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"DependencyFile_storagePath_key\" on \"DependencyFile\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"DependencyFile_storagePath_key\"",
+        "sql": "ALTER TABLE \"public\".\"DependencyFile\" ADD CONSTRAINT \"DependencyFile_storagePath_key\" UNIQUE (\"storagePath\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"DependencyFile_storagePath_key\" exists on (storagePath)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "DependencyFile_storagePath_key",
+          "public",
+          "\"public\".\"DependencyFile\"",
+          "u",
+          "[\"storagePath\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.Project.Project_user_id_name_key",
+    "label": "Add unique constraint on \"Project\" (user_id, name)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "Project_user_id_name_key",
+        "table": "Project"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Project_user_id_name_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Project_user_id_name_key",
+          "public",
+          "\"public\".\"Project\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Project_user_id_name_key\" on \"Project\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"Project_user_id_name_key\"",
+        "sql": "ALTER TABLE \"public\".\"Project\" ADD CONSTRAINT \"Project_user_id_name_key\" UNIQUE (\"user_id\", \"name\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"Project_user_id_name_key\" exists on (user_id, name)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "Project_user_id_name_key",
+          "public",
+          "\"public\".\"Project\"",
+          "u",
+          "[\"user_id\",\"name\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.ScanDependency.ScanDependency_scanId_ecosystem_name_version_key",
+    "label": "Add unique constraint on \"ScanDependency\" (scanId, ecosystem, name, version)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "ScanDependency_scanId_ecosystem_name_version_key",
+        "table": "ScanDependency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"ScanDependency_scanId_ecosystem_name_version_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ScanDependency_scanId_ecosystem_name_version_key",
+          "public",
+          "\"public\".\"ScanDependency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"ScanDependency_scanId_ecosystem_name_version_key\" on \"ScanDependency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"ScanDependency_scanId_ecosystem_name_version_key\"",
+        "sql": "ALTER TABLE \"public\".\"ScanDependency\" ADD CONSTRAINT \"ScanDependency_scanId_ecosystem_name_version_key\" UNIQUE (\"scanId\", \"ecosystem\", \"name\", \"version\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"ScanDependency_scanId_ecosystem_name_version_key\" exists on (scanId, ecosystem, name, version)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "ScanDependency_scanId_ecosystem_name_version_key",
+          "public",
+          "\"public\".\"ScanDependency\"",
+          "u",
+          "[\"scanId\",\"ecosystem\",\"name\",\"version\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.DependencyFile.DependencyFile_projectId_idx_a96e4d92",
+    "label": "Create index \"DependencyFile_projectId_idx_a96e4d92\" on \"DependencyFile\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "DependencyFile_projectId_idx_a96e4d92",
+        "table": "DependencyFile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"DependencyFile_projectId_idx_a96e4d92\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"DependencyFile_projectId_idx_a96e4d92\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"DependencyFile_projectId_idx_a96e4d92\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"DependencyFile_projectId_idx_a96e4d92\"",
+        "sql": "CREATE INDEX \"DependencyFile_projectId_idx_a96e4d92\" ON \"public\".\"DependencyFile\" (\"projectId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"DependencyFile_projectId_idx_a96e4d92\" exists on \"DependencyFile\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"DependencyFile_projectId_idx_a96e4d92\"",
+          "i",
+          "I",
+          "\"public\".\"DependencyFile\"",
+          "btree",
+          "[\"projectId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Finding.Finding_scanDependencyId_idx_4b97241f",
+    "label": "Create index \"Finding_scanDependencyId_idx_4b97241f\" on \"Finding\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Finding_scanDependencyId_idx_4b97241f",
+        "table": "Finding"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Finding_scanDependencyId_idx_4b97241f\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Finding_scanDependencyId_idx_4b97241f\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Finding_scanDependencyId_idx_4b97241f\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Finding_scanDependencyId_idx_4b97241f\"",
+        "sql": "CREATE INDEX \"Finding_scanDependencyId_idx_4b97241f\" ON \"public\".\"Finding\" (\"scanDependencyId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Finding_scanDependencyId_idx_4b97241f\" exists on \"Finding\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Finding_scanDependencyId_idx_4b97241f\"",
+          "i",
+          "I",
+          "\"public\".\"Finding\"",
+          "btree",
+          "[\"scanDependencyId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Finding.Finding_vulnerabilityId_idx_faa933fd",
+    "label": "Create index \"Finding_vulnerabilityId_idx_faa933fd\" on \"Finding\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Finding_vulnerabilityId_idx_faa933fd",
+        "table": "Finding"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Finding_vulnerabilityId_idx_faa933fd\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Finding_vulnerabilityId_idx_faa933fd\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Finding_vulnerabilityId_idx_faa933fd\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Finding_vulnerabilityId_idx_faa933fd\"",
+        "sql": "CREATE INDEX \"Finding_vulnerabilityId_idx_faa933fd\" ON \"public\".\"Finding\" (\"vulnerabilityId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Finding_vulnerabilityId_idx_faa933fd\" exists on \"Finding\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Finding_vulnerabilityId_idx_faa933fd\"",
+          "i",
+          "I",
+          "\"public\".\"Finding\"",
+          "btree",
+          "[\"vulnerabilityId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Project.Project_user_id_idx_6c952402",
+    "label": "Create index \"Project_user_id_idx_6c952402\" on \"Project\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Project_user_id_idx_6c952402",
+        "table": "Project"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Project_user_id_idx_6c952402\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Project_user_id_idx_6c952402\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Project_user_id_idx_6c952402\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Project_user_id_idx_6c952402\"",
+        "sql": "CREATE INDEX \"Project_user_id_idx_6c952402\" ON \"public\".\"Project\" (\"user_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Project_user_id_idx_6c952402\" exists on \"Project\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Project_user_id_idx_6c952402\"",
+          "i",
+          "I",
+          "\"public\".\"Project\"",
+          "btree",
+          "[\"user_id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Scan.Scan_fileId_createdAt_idx_cf42ab33",
+    "label": "Create index \"Scan_fileId_createdAt_idx_cf42ab33\" on \"Scan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Scan_fileId_createdAt_idx_cf42ab33",
+        "table": "Scan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Scan_fileId_createdAt_idx_cf42ab33\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Scan_fileId_createdAt_idx_cf42ab33\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Scan_fileId_createdAt_idx_cf42ab33\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Scan_fileId_createdAt_idx_cf42ab33\"",
+        "sql": "CREATE INDEX \"Scan_fileId_createdAt_idx_cf42ab33\" ON \"public\".\"Scan\" (\"fileId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Scan_fileId_createdAt_idx_cf42ab33\" exists on \"Scan\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Scan_fileId_createdAt_idx_cf42ab33\"",
+          "i",
+          "I",
+          "\"public\".\"Scan\"",
+          "btree",
+          "[\"fileId\",\"createdAt\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Scan.Scan_fileId_idx_9a9e456b",
+    "label": "Create index \"Scan_fileId_idx_9a9e456b\" on \"Scan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Scan_fileId_idx_9a9e456b",
+        "table": "Scan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Scan_fileId_idx_9a9e456b\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Scan_fileId_idx_9a9e456b\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Scan_fileId_idx_9a9e456b\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Scan_fileId_idx_9a9e456b\"",
+        "sql": "CREATE INDEX \"Scan_fileId_idx_9a9e456b\" ON \"public\".\"Scan\" (\"fileId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Scan_fileId_idx_9a9e456b\" exists on \"Scan\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Scan_fileId_idx_9a9e456b\"",
+          "i",
+          "I",
+          "\"public\".\"Scan\"",
+          "btree",
+          "[\"fileId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ScanDependency.ScanDependency_scanId_idx_7c201901",
+    "label": "Create index \"ScanDependency_scanId_idx_7c201901\" on \"ScanDependency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ScanDependency_scanId_idx_7c201901",
+        "table": "ScanDependency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ScanDependency_scanId_idx_7c201901\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ScanDependency_scanId_idx_7c201901\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ScanDependency_scanId_idx_7c201901\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ScanDependency_scanId_idx_7c201901\"",
+        "sql": "CREATE INDEX \"ScanDependency_scanId_idx_7c201901\" ON \"public\".\"ScanDependency\" (\"scanId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ScanDependency_scanId_idx_7c201901\" exists on \"ScanDependency\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ScanDependency_scanId_idx_7c201901\"",
+          "i",
+          "I",
+          "\"public\".\"ScanDependency\"",
+          "btree",
+          "[\"scanId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.DependencyFile.DependencyFile_projectId_fkey",
+    "label": "Add foreign key \"DependencyFile_projectId_fkey\" on \"DependencyFile\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "DependencyFile_projectId_fkey",
+        "table": "DependencyFile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"DependencyFile_projectId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "DependencyFile_projectId_fkey",
+          "public",
+          "\"public\".\"DependencyFile\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"DependencyFile_projectId_fkey\" on \"DependencyFile\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"DependencyFile_projectId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"DependencyFile\"\nADD CONSTRAINT \"DependencyFile_projectId_fkey\"\nFOREIGN KEY (\"projectId\")\nREFERENCES \"public\".\"Project\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"DependencyFile_projectId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "DependencyFile_projectId_fkey",
+          "public",
+          "\"public\".\"DependencyFile\"",
+          "f",
+          "[\"projectId\"]",
+          "\"public\".\"Project\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Finding.Finding_scanDependencyId_fkey",
+    "label": "Add foreign key \"Finding_scanDependencyId_fkey\" on \"Finding\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Finding_scanDependencyId_fkey",
+        "table": "Finding"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Finding_scanDependencyId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Finding_scanDependencyId_fkey",
+          "public",
+          "\"public\".\"Finding\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Finding_scanDependencyId_fkey\" on \"Finding\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Finding_scanDependencyId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Finding\"\nADD CONSTRAINT \"Finding_scanDependencyId_fkey\"\nFOREIGN KEY (\"scanDependencyId\")\nREFERENCES \"public\".\"ScanDependency\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Finding_scanDependencyId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Finding_scanDependencyId_fkey",
+          "public",
+          "\"public\".\"Finding\"",
+          "f",
+          "[\"scanDependencyId\"]",
+          "\"public\".\"ScanDependency\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Finding.Finding_vulnerabilityId_fkey",
+    "label": "Add foreign key \"Finding_vulnerabilityId_fkey\" on \"Finding\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Finding_vulnerabilityId_fkey",
+        "table": "Finding"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Finding_vulnerabilityId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Finding_vulnerabilityId_fkey",
+          "public",
+          "\"public\".\"Finding\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Finding_vulnerabilityId_fkey\" on \"Finding\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Finding_vulnerabilityId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Finding\"\nADD CONSTRAINT \"Finding_vulnerabilityId_fkey\"\nFOREIGN KEY (\"vulnerabilityId\")\nREFERENCES \"public\".\"Vulnerability\" (\"osvId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Finding_vulnerabilityId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Finding_vulnerabilityId_fkey",
+          "public",
+          "\"public\".\"Finding\"",
+          "f",
+          "[\"vulnerabilityId\"]",
+          "\"public\".\"Vulnerability\"",
+          "[\"osvId\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Project.Project_user_id_fkey",
+    "label": "Add foreign key \"Project_user_id_fkey\" on \"Project\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Project_user_id_fkey",
+        "table": "Project"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Project_user_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Project_user_id_fkey",
+          "public",
+          "\"public\".\"Project\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Project_user_id_fkey\" on \"Project\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Project_user_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Project\"\nADD CONSTRAINT \"Project_user_id_fkey\"\nFOREIGN KEY (\"user_id\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Project_user_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Project_user_id_fkey",
+          "public",
+          "\"public\".\"Project\"",
+          "f",
+          "[\"user_id\"]",
+          "\"public\".\"User\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Scan.Scan_fileId_fkey",
+    "label": "Add foreign key \"Scan_fileId_fkey\" on \"Scan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Scan_fileId_fkey",
+        "table": "Scan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Scan_fileId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Scan_fileId_fkey",
+          "public",
+          "\"public\".\"Scan\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Scan_fileId_fkey\" on \"Scan\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Scan_fileId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Scan\"\nADD CONSTRAINT \"Scan_fileId_fkey\"\nFOREIGN KEY (\"fileId\")\nREFERENCES \"public\".\"DependencyFile\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Scan_fileId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Scan_fileId_fkey",
+          "public",
+          "\"public\".\"Scan\"",
+          "f",
+          "[\"fileId\"]",
+          "\"public\".\"DependencyFile\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ScanDependency.ScanDependency_scanId_fkey",
+    "label": "Add foreign key \"ScanDependency_scanId_fkey\" on \"ScanDependency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ScanDependency_scanId_fkey",
+        "table": "ScanDependency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ScanDependency_scanId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ScanDependency_scanId_fkey",
+          "public",
+          "\"public\".\"ScanDependency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ScanDependency_scanId_fkey\" on \"ScanDependency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ScanDependency_scanId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ScanDependency\"\nADD CONSTRAINT \"ScanDependency_scanId_fkey\"\nFOREIGN KEY (\"scanId\")\nREFERENCES \"public\".\"Scan\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ScanDependency_scanId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ScanDependency_scanId_fkey",
+          "public",
+          "\"public\".\"ScanDependency\"",
+          "f",
+          "[\"scanId\"]",
+          "\"public\".\"Scan\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  }
+]

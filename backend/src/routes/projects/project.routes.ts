@@ -7,7 +7,6 @@ import { createproject } from "../../controllers/projects/project.controller.js"
 const router = Router();
 
 router.post("/create-project", authenticate, createproject);
-
 router.get("/getall-projects", authenticate, getUserProjects);
 
 

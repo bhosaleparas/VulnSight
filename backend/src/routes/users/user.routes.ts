@@ -7,7 +7,6 @@ const router=Router()
 
 router.post('/regitser',register);
 router.post('/login',login);
-// router.post('/create-project',authenticate,createproject);
 
 
 

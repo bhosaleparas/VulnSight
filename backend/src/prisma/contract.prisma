@@ -1,100 +1,98 @@
 // use prisma-8
 
 model User {
-  id        Int        @id @default(autoincrement())
+  id        Int       @id @default(autoincrement())
   name      String
-  email     String     @unique
-  password  String
-  createdAt DateTime   @default(now())
-
-  projects  Projects[]
+  email     String    @unique
+  password  String    // store only a bcrypt/argon2 hash
+  createdAt DateTime  @default(now())
+  projects  Project[]
 }
 
-model Projects {
+model Project {
   id          Int      @id @default(autoincrement())
-  user_id     Int
-  name        String   @unique
-  source_type String
+  userId      Int      @map("user_id")
+  name        String
+  sourceType  String   @map("source_type")
   description String?
-  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
-  dependencyFiles DependencyFiles[]
+  createdAt   DateTime @default(now())
+  updatedAt   temporal.UpdatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  files       DependencyFile[]
+
+  @@unique([userId, name])
 }
 
-
-
-model DependencyFiles {
+model DependencyFile {
   id           Int      @id @default(autoincrement())
-  project_id    Int
-  file_name     String
-  ecosystem     String   
-  storage_path  String   @unique
-  file_size     Int
-  createdAt     DateTime @default(now())
+  projectId    Int
+  originalName String
+  storagePath  String   @unique
+  fileType     String
+  sizeBytes    Int
+  sha256       String
+  uploadedAt   DateTime @default(now())
+  project      Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  scans        Scan[]
 
-  project       Projects @relation(
-    fields: [project_id],
-    references: [id],
-    onDelete: Cascade
-  )
-
-  scans         Scans[]
+  @@index([projectId])
 }
 
-
-model Scans {
-  id                 Int      @id @default(autoincrement())
-  dependency_file_id  Int
-  status             String   @default("pending")
-  total_dependencies Int      @default(0)
-  vulnerable_count   Int      @default(0)
-  createdAt          DateTime @default(now())
-  completedAt        DateTime?
-
-  dependencyFile     DependencyFiles @relation(
-    fields: [dependency_file_id],
-    references: [id],
-    onDelete: Cascade
-  )
-
-  dependencies       Dependencies[]
+enum ScanStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
 }
 
+model Scan {
+  id                Int        @id @default(autoincrement())
+  fileId            Int
+  status            ScanStatus @default(PENDING)
+  errorMessage      String?
+  totalDependencies Int        @default(0)
+  vulnerableCount   Int        @default(0)
+  createdAt         DateTime   @default(now())
+  completedAt       DateTime?
+  file              DependencyFile @relation(fields: [fileId], references: [id], onDelete: Cascade)
+  dependencies      ScanDependency[]
 
-model Dependencies {
-  id               Int      @id @default(autoincrement())
-  scan_id           Int
-  package_name      String
-  package_version   String
-  ecosystem         String   @default("npm")
-  dependency_type   String?
-  is_exact_version  Boolean  @default(true)
-
-  scan              Scans @relation(
-    fields: [scan_id],
-    references: [id],
-    onDelete: Cascade
-  )
-
-  vulnerabilities    Vulnerabilities[]
+  @@index([fileId, createdAt])
 }
 
+model ScanDependency {
+  id        Int     @id @default(autoincrement())
+  scanId    Int
+  ecosystem String
+  name      String
+  version   String
+  isDirect  Boolean @default(false)
+  isDev     Boolean @default(false)
+  scan      Scan    @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  findings  Finding[]
 
-model Vulnerabilities {
-  id                Int      @id @default(autoincrement())
-  dependency_id     Int
-  osv_id            String
-  summary            String?
-  severity           String?
-  affected_range    String?
-  fixed_version     String?
-  reference_url     String?
-  createdAt         DateTime @default(now())
+  @@unique([scanId, ecosystem, name, version])
+}
 
-  dependency        Dependencies @relation(
-    fields: [dependency_id],
-    references: [id],
-    onDelete: Cascade
-  )
+model Vulnerability {
+  osvId       String    @id
+  summary     String?
+  details     String?
+  severity    String?
+  cvssVector  String?
+  aliases     String[]
+  publishedAt DateTime?
+  modifiedAt  DateTime
+  rawData     Json(storage: jsonb)
+  findings    Finding[]
+}
 
-  @@unique([dependency_id, osv_id])
+model Finding {
+  scanDependencyId Int
+  vulnerabilityId  String
+  fixedVersion     String?
+  dependency       ScanDependency @relation(fields: [scanDependencyId], references: [id], onDelete: Cascade)
+  vulnerability    Vulnerability  @relation(fields: [vulnerabilityId], references: [osvId])
+
+  @@id([scanDependencyId, vulnerabilityId])
 }

@@ -59,14 +59,12 @@
 
     "sourceMap": true,
     "resolveJsonModule": true,
-    "types": [
-      "node"
-    ]
+    "types": ["node"]
   },
   "include": [
     "src",
     "generated/prisma/**/*.ts",
     "generated/prisma8/**/*.d.ts"
-],
+  ],
   "exclude": ["node_modules", "dist"]
 }
