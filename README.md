@@ -23,6 +23,7 @@ The platform aims to support dependency files from multiple ecosystems, includin
 - `pnpm-lock.yaml`
 - `yarn.lock`
 - `requirements.txt`
+Note:Currently developing for package-lock.json
 
 ## Technology Stack
 
