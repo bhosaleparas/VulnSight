@@ -11,3 +11,13 @@ interface LockPackage {
     link?: boolean;
     dependencies?: Record<string, LockPackage>;
 }
+
+
+interface PackageLock {
+    name?: string;
+    lockfileVersion?: number;
+    packages?: Record<string, LockPackage>;
+    dependencies?: Record<string, LockPackage>;
+}
+
+
