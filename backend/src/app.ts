@@ -2,8 +2,7 @@ import express from "express";
 import cors from "cors";
 import userRoutes from './routes/users/user.routes.js'
 import projectRoutes from './routes/projects/project.routes.js'
-import dependencyScanRoutes from "./routes/dependencyScanRoutes.js";
-import scanReportRoutes from "./routes/scanReportRoutes.js";
+
 
 
 const app = express();
@@ -23,7 +22,6 @@ app.get("/", (req, res) => {
 //user routes
 app.use('/api/users/',userRoutes);
 app.use('/api/project/',projectRoutes);
-app.use("/api/scan/", dependencyScanRoutes);
-app.use("/api/", scanReportRoutes);
+
 
 export default app;
