@@ -19,7 +19,7 @@ export const uploadFile = async (req:Request, res:Response,next:NextFunction)=>{
         }
 
         const file=await saveDependancyFile(userId,{
-            projectId,fileName,fileData
+            projectId,filename:fileName,filedata:fileData
         });
 
         return res.status(201).json({message:"DependancyFile uploaded successfully"});
@@ -27,4 +27,41 @@ export const uploadFile = async (req:Request, res:Response,next:NextFunction)=>{
     } catch (error) {
         next(error);
     }
+}
+
+
+
+//list projectfiles
+export const listProjectFiles = async (req:Request,res:Response,next:NextFunction) =>{
+
+    try {
+        const projectId=Number(req.params.projectId);
+
+        if(!Number.isInteger(projectId) || projectId <= 0){
+            return res.status(400).json({message:"Invalid Project Id"})
+        }
+
+        const files= await getProjectFiles(req.user!.userId , projectId);4
+
+        return res.status(200).json({ files });
+
+    } catch (error) {
+        next(error)
+    }
+}
+
+
+//get fileMeta Data
+export const getFileMetaData = async (req:Request, res:Response, next:NextFunction)=>{
+    try {
+        const fileId=Number(req.params.fileId);
+        if(!Number.isInteger(fileId) || fileId<=0){
+            return res.status(400).json({message:"Invalid file ID"};)
+        }
+
+        const file= await getDependancyFile(req.user!.userId,fileId);
+        return res.status(200).json({file});
+    } catch (error) {
+        next(error);
+    }   
 }
