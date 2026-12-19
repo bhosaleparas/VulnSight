@@ -1,9 +1,10 @@
 import { db } from "../../prisma/db.js";
-import {
-  UploadDependencyFile,
-  downloadDependencyFile,
-  deleteDependancyFile,
-} from "./firebaseStorage.service.js";
+// import {
+//   UploadDependencyFile,
+//   downloadDependencyFile,
+//   deleteDependancyFile,
+// } from "./firebaseStorage.service.js";
+import { uploadDependencyFile,downloadDependencyFile,deleteDependencyFile } from "./suupabaseStorage.service.js";
 
 import { calculateSHA256 } from "../../utils/hash.js";
 import type { UploadDependencyFileInput } from "../../interfaces/dependancyFiles/uploadDependencyFile.js";
@@ -45,7 +46,7 @@ export const saveDependancyFile = async (
   }
 
   //upload file to firebase
-  const storedFile = await UploadDependencyFile(filename, content);
+  const storedFile = await uploadDependencyFile(filename, content);
 
   try {
     //save metadata of file in db
@@ -68,7 +69,7 @@ export const saveDependancyFile = async (
     });
   } catch (error) {
     //delete file from firebase if db insertion fails
-    await deleteDependancyFile(storedFile.storagePath);
+    await deleteDependencyFile(storedFile.storagePath);
     throw error;
   }
 };
@@ -116,7 +117,7 @@ export const removeDependancyFile = async (userId: number, fileId: number) => {
   //delete metadat first then firebase file
   await db.orm.public.DependencyFile.whereUnique({ id: fileId }).first();
 
-  await deleteDependancyFile(file.storagePath);
+  await deleteDependencyFile(file.storagePath);
 
   return { message: "Dependancy file deleted successfully" };
 };
