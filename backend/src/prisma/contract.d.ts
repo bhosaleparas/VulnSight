@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'d25a6e6562f04dbaba886bcfc0201848927d8c95402856608c1fe84271106501'>;
+  StorageHashBase<'81076911f646edbb682a8296e35ec13562a2962fe70256467dbbe664f6b3e025'>;
 export type ExecutionHash =
-  ExecutionHashBase<'72067479cd55f4c7a22368d20c2ef7e2822d78307b228c70acea39699d3cb868'>;
+  ExecutionHashBase<'24668a192cdea22581d3e438009891a0b9361e002b2150e8b1e828b418f85f2d'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -333,7 +333,7 @@ export namespace Models {
     sizeBytes: FieldOutputTypes['public']['DependencyFile']['sizeBytes'];
     storagePath: FieldOutputTypes['public']['DependencyFile']['storagePath'];
     uploadedAt: FieldOutputTypes['public']['DependencyFile']['uploadedAt'];
-    project: public_Project;
+    project: public_Projects;
     scans: public_Scan[];
     readonly [RelationKeys]?: 'project' | 'scans';
   };
@@ -345,14 +345,14 @@ export namespace Models {
     vulnerability: public_Vulnerability;
     readonly [RelationKeys]?: 'dependency' | 'vulnerability';
   };
-  export type public_Project = {
-    createdAt: FieldOutputTypes['public']['Project']['createdAt'];
-    description: FieldOutputTypes['public']['Project']['description'];
-    id: FieldOutputTypes['public']['Project']['id'];
-    name: FieldOutputTypes['public']['Project']['name'];
-    sourceType: FieldOutputTypes['public']['Project']['sourceType'];
-    updatedAt: FieldOutputTypes['public']['Project']['updatedAt'];
-    userId: FieldOutputTypes['public']['Project']['userId'];
+  export type public_Projects = {
+    createdAt: FieldOutputTypes['public']['Projects']['createdAt'];
+    description: FieldOutputTypes['public']['Projects']['description'];
+    id: FieldOutputTypes['public']['Projects']['id'];
+    name: FieldOutputTypes['public']['Projects']['name'];
+    sourceType: FieldOutputTypes['public']['Projects']['sourceType'];
+    updatedAt: FieldOutputTypes['public']['Projects']['updatedAt'];
+    userId: FieldOutputTypes['public']['Projects']['userId'];
     files: public_DependencyFile[];
     user: public_User;
     readonly [RelationKeys]?: 'files' | 'user';
@@ -388,7 +388,7 @@ export namespace Models {
     id: FieldOutputTypes['public']['User']['id'];
     name: FieldOutputTypes['public']['User']['name'];
     password: FieldOutputTypes['public']['User']['password'];
-    projects: public_Project[];
+    projects: public_Projects[];
     readonly [RelationKeys]?: 'projects';
   };
   export type public_Vulnerability = {
@@ -410,7 +410,7 @@ export declare const models: {
   public: {
     DependencyFile: Models.public_DependencyFile;
     Finding: Models.public_Finding;
-    Project: Models.public_Project;
+    Projects: Models.public_Projects;
     Scan: Models.public_Scan;
     ScanDependency: Models.public_ScanDependency;
     User: Models.public_User;
@@ -512,7 +512,7 @@ type ContractBase = Omit<
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Project';
+                    readonly tableName: 'Projects';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -582,7 +582,7 @@ type ContractBase = Omit<
                 },
               ];
             };
-            readonly Project: {
+            readonly Projects: {
               columns: {
                 readonly createdAt: {
                   readonly dataType: 'pg/timestamptz';
@@ -635,11 +635,14 @@ type ContractBase = Omit<
                 };
               };
               primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [{ readonly columns: readonly ['user_id', 'name'] }];
+              uniques: readonly [
+                { readonly columns: readonly ['name'] },
+                { readonly columns: readonly ['user_id', 'name'] },
+              ];
               indexes: readonly [
                 {
-                  readonly name: 'Project_user_id_idx_6c952402';
-                  readonly prefix: 'Project_user_id_idx';
+                  readonly name: 'Projects_user_id_idx_6c952402';
+                  readonly prefix: 'Projects_user_id_idx';
                   readonly columns: readonly ['user_id'];
                   readonly unique: false;
                 },
@@ -648,7 +651,7 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Project';
+                    readonly tableName: 'Projects';
                     readonly columns: readonly ['user_id'];
                   };
                   readonly target: {
@@ -974,7 +977,7 @@ type ContractBase = Omit<
       readonly model: 'DependencyFile';
     };
     readonly Finding: { readonly namespace: 'public' & NamespaceId; readonly model: 'Finding' };
-    readonly Project: { readonly namespace: 'public' & NamespaceId; readonly model: 'Project' };
+    readonly Projects: { readonly namespace: 'public' & NamespaceId; readonly model: 'Projects' };
     readonly Scan: { readonly namespace: 'public' & NamespaceId; readonly model: 'Scan' };
     readonly ScanDependency: {
       readonly namespace: 'public' & NamespaceId;
@@ -1033,7 +1036,7 @@ type ContractBase = Omit<
               readonly project: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Project';
+                  readonly model: 'Projects';
                 };
                 readonly cardinality: 'N:1';
                 readonly nullable: false;
@@ -1117,7 +1120,7 @@ type ContractBase = Omit<
               };
             };
           };
-          readonly Project: {
+          readonly Projects: {
             readonly fields: {
               readonly createdAt: {
                 readonly nullable: false;
@@ -1179,7 +1182,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Project';
+              readonly table: 'Projects';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly createdAt: { readonly column: 'createdAt' };
@@ -1373,7 +1376,7 @@ type ContractBase = Omit<
               readonly projects: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Project';
+                  readonly model: 'Projects';
                 };
                 readonly cardinality: '1:N';
                 readonly on: {
@@ -1542,7 +1545,7 @@ type ContractBase = Omit<
             readonly params: { readonly precision: 3 };
           };
           readonly ref: {
-            readonly entry: 'Project';
+            readonly entry: 'Projects';
             readonly field: 'updatedAt';
             readonly namespace: 'public';
           };
