@@ -12,8 +12,8 @@
       "model": "Finding",
       "namespace": "public"
     },
-    "Project": {
-      "model": "Project",
+    "Projects": {
+      "model": "Projects",
       "namespace": "public"
     },
     "Scan": {
@@ -135,7 +135,7 @@
                   ]
                 },
                 "to": {
-                  "model": "Project",
+                  "model": "Projects",
                   "namespace": "public"
                 }
               },
@@ -260,7 +260,7 @@
               "table": "Finding"
             }
           },
-          "Project": {
+          "Projects": {
             "fields": {
               "createdAt": {
                 "nullable": false,
@@ -376,7 +376,7 @@
                 }
               },
               "namespaceId": "public",
-              "table": "Project"
+              "table": "Projects"
             }
           },
           "Scan": {
@@ -680,7 +680,7 @@
                   ]
                 },
                 "to": {
-                  "model": "Project",
+                  "model": "Projects",
                   "namespace": "public"
                 }
               }
@@ -914,7 +914,7 @@
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Project"
+                    "tableName": "Projects"
                   }
                 }
               ],
@@ -1026,7 +1026,7 @@
               },
               "uniques": []
             },
-            "Project": {
+            "Projects": {
               "columns": {
                 "createdAt": {
                   "codecId": "pg/timestamptz-date@1",
@@ -1081,7 +1081,7 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Project_user_id_idx_6c952402"
+                    "name": "Projects_user_id_idx_6c952402"
                   },
                   "onDelete": "cascade",
                   "source": {
@@ -1089,7 +1089,7 @@
                       "user_id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Project"
+                    "tableName": "Projects"
                   },
                   "target": {
                     "columns": [
@@ -1105,8 +1105,8 @@
                   "columns": [
                     "user_id"
                   ],
-                  "name": "Project_user_id_idx_6c952402",
-                  "prefix": "Project_user_id_idx",
+                  "name": "Projects_user_id_idx_6c952402",
+                  "prefix": "Projects_user_id_idx",
                   "unique": false
                 }
               ],
@@ -1116,6 +1116,11 @@
                 ]
               },
               "uniques": [
+                {
+                  "columns": [
+                    "name"
+                  ]
+                },
                 {
                   "columns": [
                     "user_id",
@@ -1496,10 +1501,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "d25a6e6562f04dbaba886bcfc0201848927d8c95402856608c1fe84271106501"
+    "storageHash": "81076911f646edbb682a8296e35ec13562a2962fe70256467dbbe664f6b3e025"
   },
   "execution": {
-    "executionHash": "72067479cd55f4c7a22368d20c2ef7e2822d78307b228c70acea39699d3cb868",
+    "executionHash": "24668a192cdea22581d3e438009891a0b9361e002b2150e8b1e828b418f85f2d",
     "mutations": {
       "defaults": [
         {
@@ -1518,7 +1523,7 @@
             }
           },
           "ref": {
-            "entry": "Project",
+            "entry": "Projects",
             "field": "updatedAt",
             "namespace": "public"
           }

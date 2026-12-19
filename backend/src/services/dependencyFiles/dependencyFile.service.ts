@@ -16,7 +16,7 @@ export const saveDependancyFile = async (
   const { projectId, filename, filedata } = input;
 
   //check for project ownership
-  const project = await db.orm.public.Project.whereUnique({
+  const project = await db.orm.public.Projects.whereUnique({
     id: projectId,
   }).first();
 
@@ -76,7 +76,7 @@ export const saveDependancyFile = async (
 
 
 export const getProjectFiles = async (userId: number, projectId: number) => {
-  const project = await db.orm.public.Project.whereUnique({
+  const project = await db.orm.public.Projects.whereUnique({
     id: projectId,
   }).first();
 
@@ -98,7 +98,7 @@ export const getDependancyFile = async (userId: number, fileId: number) => {
     throw new Error("DependancyFile not found");
   }
 
-  const project = await db.orm.public.Project.whereUnique({
+  const project = await db.orm.public.Projects.whereUnique({
     id: file.projectId,
   }).first();
 

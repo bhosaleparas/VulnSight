@@ -56,7 +56,7 @@ export const getFileMetaData = async (req:Request, res:Response, next:NextFuncti
     try {
         const fileId=Number(req.params.fileId);
         if(!Number.isInteger(fileId) || fileId<=0){
-            return res.status(400).json({message:"Invalid file ID"};)
+            return res.status(400).json({message:"Invalid file ID"});
         }
 
         const file= await getDependancyFile(req.user!.userId,fileId);
@@ -64,4 +64,21 @@ export const getFileMetaData = async (req:Request, res:Response, next:NextFuncti
     } catch (error) {
         next(error);
     }   
+}
+
+
+export const deleteFile = async (req:Request, res:Response, next:NextFunction)=>{
+    try {
+        
+        const fileId=Number(req.params.fileId);
+        if(!Number.isInteger(fileId) || fileId <=0){
+            return res.status(400).json({message:"Invalid file Id"})
+        }
+
+        const result= await removeDependancyFile(req.user!.userId,fileId)
+
+        return res.status(200).json(result);
+    } catch (error) {
+        next(error)
+    }
 }

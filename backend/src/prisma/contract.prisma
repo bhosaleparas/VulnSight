@@ -6,13 +6,13 @@ model User {
   email     String    @unique
   password  String    // store only a bcrypt/argon2 hash
   createdAt DateTime  @default(now())
-  projects  Project[]
+  projects  Projects[]
 }
 
-model Project {
+model Projects {
   id          Int      @id @default(autoincrement())
   userId      Int      @map("user_id")
-  name        String
+  name        String   @unique
   sourceType  String   @map("source_type")
   description String?
   createdAt   DateTime @default(now())
@@ -32,7 +32,7 @@ model DependencyFile {
   sizeBytes    Int
   sha256       String
   uploadedAt   DateTime @default(now())
-  project      Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  project      Projects  @relation(fields: [projectId], references: [id], onDelete: Cascade)
   scans        Scan[]
 
   @@index([projectId])
