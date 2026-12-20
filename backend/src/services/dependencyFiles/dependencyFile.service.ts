@@ -4,7 +4,11 @@ import { db } from "../../prisma/db.js";
 //   downloadDependencyFile,
 //   deleteDependancyFile,
 // } from "./firebaseStorage.service.js";
-import { uploadDependencyFile,downloadDependencyFile,deleteDependencyFile } from "./suupabaseStorage.service.js";
+import {
+  uploadDependencyFile,
+  downloadDependencyFile,
+  deleteDependencyFile,
+} from "./suupabaseStorage.service.js";
 
 import { calculateSHA256 } from "../../utils/hash.js";
 import type { UploadDependencyFileInput } from "../../interfaces/dependancyFiles/uploadDependencyFile.js";
@@ -48,8 +52,9 @@ export const saveDependancyFile = async (
   //upload file to firebase
   const storedFile = await uploadDependencyFile(filename, content);
 
+  console.log("1. Supabase returned path:", storedFile.storagePath);
+
   try {
-    //save metadata of file in db
     const savedFile = await db.orm.public.DependencyFile.select(
       "id",
       "projectId",
@@ -67,14 +72,15 @@ export const saveDependancyFile = async (
       sizeBytes: storedFile.sizeBytes,
       sha256,
     });
+
+    console.log("2. Database saved path:", savedFile.storagePath);
+
+    return savedFile;
   } catch (error) {
-    //delete file from firebase if db insertion fails
     await deleteDependencyFile(storedFile.storagePath);
     throw error;
   }
 };
-
-
 
 export const getProjectFiles = async (userId: number, projectId: number) => {
   const project = await db.orm.public.Projects.whereUnique({
@@ -87,8 +93,6 @@ export const getProjectFiles = async (userId: number, projectId: number) => {
 
   return await db.orm.public.DependencyFile.where({ projectId }).all();
 };
-
-
 
 export const getDependancyFile = async (userId: number, fileId: number) => {
   const file = await db.orm.public.DependencyFile.whereUnique({
@@ -110,21 +114,31 @@ export const getDependancyFile = async (userId: number, fileId: number) => {
   return file;
 };
 
+
 //remove dependancyfile
 export const removeDependancyFile = async (userId: number, fileId: number) => {
   const file = await getDependancyFile(userId, fileId);
 
-  //delete metadat first then firebase file
-  await db.orm.public.DependencyFile.whereUnique({ id: fileId }).first();
-
   await deleteDependencyFile(file.storagePath);
 
-  return { message: "Dependancy file deleted successfully" };
+  await db.orm.public.DependencyFile.whereUnique({ id: fileId }).delete();
+
+  return {
+    message: "Dependency file deleted successfully",
+  };
 };
 
 //get content of file
 export const getFileContent = async (userId: number, fileId: number) => {
-  const file = await getDependancyFile(userId, fileId);
 
-  return await downloadDependencyFile(file.storagePath);
+  const file = await getDependancyFile(userId, fileId);1
+
+  console.log("File ID:", fileId);
+  console.log("Database storage path:", file.storagePath);
+
+  const content= await downloadDependencyFile(file.storagePath);
+
+  console.log("Downloaded content length:", content.length);
+  
+  return content
 };

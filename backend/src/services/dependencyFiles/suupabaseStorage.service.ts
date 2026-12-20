@@ -45,6 +45,9 @@ export const downloadDependencyFile = async (
         .from(SUPABASE_BUCKET)
         .download(storagePath);
 
+    console.log("Supabase bucket:", SUPABASE_BUCKET);
+    console.log("Supabase download path:", storagePath);
+
     if (error) {
         throw new Error(`Supabase download failed: ${error.message}`);
     }
