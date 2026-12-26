@@ -1,8 +1,8 @@
-# VulnTrack – Application Security Scanning Platform
+# VulnSight – Application Security Scanning Platform
 
-VulnTrack is a Software Composition Analysis (SCA) platform that helps developers identify and understand security vulnerabilities in their application's third-party dependencies.
+VulnSight is a Software Composition Analysis (SCA) platform that helps developers identify and understand security vulnerabilities in their application's third-party dependencies.
 
-Modern applications rely on numerous open-source libraries and packages. Some of these dependencies may contain known security vulnerabilities that can expose applications to potential risks. VulnTrack aims to simplify the process of identifying, tracking, and managing these vulnerabilities.
+Modern applications rely on numerous open-source libraries and packages. Some of these dependencies may contain known security vulnerabilities that can expose applications to potential risks. VulnSight aims to simplify the process of identifying, tracking, and managing these vulnerabilities.
 
 ## Features
 
@@ -37,5 +37,5 @@ Note:Currently developing for package-lock.json
 
 ## Project Goal
 
-The goal of VulnTrack is to provide developers with a centralized platform to understand their application's dependency security, identify potential risks, and take appropriate steps to resolve known vulnerabilities.
+The goal of VulnSight is to provide developers with a centralized platform to understand their application's dependency security, identify potential risks, and take appropriate steps to resolve known vulnerabilities.
 
