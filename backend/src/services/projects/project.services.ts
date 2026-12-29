@@ -1,6 +1,6 @@
 import { db } from "../../prisma/db.js";
 import Project from "../../interfaces/users/project.js";
-
+import { deleteDependencyFile } from "../dependencyFiles/suupabaseStorage.service.js";
 
 
 //create new project
@@ -39,3 +39,30 @@ export const GetUserProjects = async (user_id: number) => {
 
     return projects;
 };
+
+
+// delete project
+
+export const deleteProject=async(userId:number,projectId:number)=>{
+
+    //check project exits or not
+    const project = await db.orm.public.Projects.whereUnique({id:projectId}).first();
+
+    if(!project || project.userId!==userId){
+        throw new Error("Project not found");
+    }
+
+    const files=await db.orm.public.DependencyFile.where({projectId}).all();
+
+    //delete the uploaded files in supabse
+    for(const file of files){
+        await deleteDependencyFile(file.storagePath);
+    }
+
+    //delet the metadata in databse
+    await db.orm.public.Projects.whereUnique({id:projectId}).delete();
+
+    return {
+        message: "Project deleted successfully"
+    };
+}

@@ -5,7 +5,7 @@ import { authenticate } from "../../middleware/auth.js";
 
 const router=Router()
 
-router.post('/regitser',register);
+router.post('/register',register);
 router.post('/login',login);
 
 
