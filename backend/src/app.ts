@@ -4,7 +4,7 @@ import userRoutes from './routes/users/user.routes.js'
 import projectRoutes from './routes/projects/project.routes.js'
 import dependencyFileRoutes from './routes/dependencyFiles/dependencyFile.routes.js'
 import scan from './routes/scans/scan.routes.js'
-
+import vulnerabilityRoutes from "./routes/vulnerabilities/vulnerability.routes.js"
 
 
 const app = express();
@@ -26,6 +26,7 @@ app.use('/api/users/',userRoutes);
 app.use('/api/project/',projectRoutes);
 app.use("/api", dependencyFileRoutes);
 app.use("/api", scan);
+app.use("/api", vulnerabilityRoutes);
 
 
 

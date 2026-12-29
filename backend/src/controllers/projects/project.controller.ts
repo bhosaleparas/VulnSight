@@ -1,6 +1,6 @@
-import { Request, Response } from "express";
+import { Request, Response,NextFunction } from "express";
 import { GetUserProjects } from "../../services/projects/project.services.js";
-import { CreateProject } from "../../services/projects/project.services.js";
+import { CreateProject,deleteProject } from "../../services/projects/project.services.js";
 
 
 
@@ -73,5 +73,31 @@ export const getUserProjects = async (req: Request, res: Response) => {
             success: false,
             message: "Internal server error"
         });
+    }
+};
+
+
+//delete project
+export const deleteProjectController = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const userId = req.user!.userId;
+        const projectId = Number(req.params.projectId);
+
+        if (!Number.isInteger(projectId) || projectId <= 0) {
+            return res.status(400).json({
+                message: "Invalid project ID"
+            });
+        }
+
+        const result = await deleteProject(userId, projectId);
+
+        return res.status(200).json(result);
+
+    } catch (error) {
+        next(error);
     }
 };
